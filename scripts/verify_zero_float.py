@@ -187,6 +187,13 @@ def verify_fourier_exact_cyclotomic_witnesses() -> dict[tuple[int, int], sp.Rati
     # Also verify exact scalar equality of all 3 diagonal entries for Fano QR_7!
     for c in (1, 2):
         assert exact_fourier_W_diag_cyclotomic([1, 2, 4], 7, 7, col_idx=c) == sp.Rational(437, 360)
+    # Also verify W_{6,7}(P_{QR_7}) = 127/360 and identity-padded W_{7,8}(P_{QR_7}, I_3) = 221/480!
+    w67_qr7 = exact_fourier_W_diag_cyclotomic([1, 2, 4], 7, 6, col_idx=0)
+    assert w67_qr7 == sp.Rational(127, 360)
+    w78_pad = sp.Rational(7, 8) * w67_qr7 + sp.Rational(1, 8) * sp.Rational(437, 360)
+    assert w78_pad == sp.Rational(221, 480)
+    out[(6, 7)] = w67_qr7
+    out[(7, 8)] = w78_pad
     return out
 
 

@@ -45,7 +45,10 @@ def test_fourier_exact_cyclotomic_witnesses() -> None:
     assert res[(11, 11)] == sp.Rational(677, 336)
     assert res[(12, 12)] == sp.Rational(2279, 1155)
     assert res[(13, 13)] == sp.Rational(146091083, 59875200)
-    assert all(v > 1 for v in res.values())
+    assert res[(6, 7)] == sp.Rational(127, 360)
+    assert res[(7, 8)] == sp.Rational(221, 480)
+    assert all(res[(m, m)] > 1 for m in range(7, 14))
+    assert res[(7, 8)] < 1
 
 
 def test_galois_ramanujan_mobius_formula() -> None:
