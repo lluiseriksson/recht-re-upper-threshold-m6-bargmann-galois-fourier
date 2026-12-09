@@ -126,10 +126,10 @@ def BinTree.zipAdd {α : Type} (add : α → α → α) : BinTree α → BinTree
   | .node l1 r1, .node l2 r2 => BinTree.mkNode (BinTree.zipAdd add l1 l2) (BinTree.zipAdd add r1 r2)
   | t, _ => t
 
-def BinTree.map {α : Type} (f : α → α) : BinTree α → BinTree α
+def BinTree.map {α β : Type} (f : α → β) : BinTree α → BinTree β
   | .empty => .empty
   | .leaf a => .leaf (f a)
-  | .node l r => BinTree.mkNode (BinTree.map f l) (BinTree.map f r)
+  | .node l r => .node (BinTree.map f l) (BinTree.map f r)
 
 def BinTree.pushBit {α : Type} (add : α → α → α) (f : α → α) :
     Nat → BinTree α → BinTree α → BinTree α
@@ -175,6 +175,34 @@ def octDpLevel : Nat → BinTree Mat3G
 
 def octSumLevel (k : Nat) : Mat3G :=
   BinTree.sumAll Mat3G.zero Mat3G.add (octDpLevel k)
+
+/-- Literal matrix product `M_{i_1} * ... * M_{i_k}` of a tuple of indices in `Fin 6`. -/
+def prodOct : List (Fin 6) → Mat3G
+  | [] => Mat3G.one
+  | i :: rest => Mat3G.mul (octMat i) (prodOct rest)
+
+/-- Sum of `prodOct t` over an explicit list of tuples. -/
+def sumListOct : List (List (Fin 6)) → Mat3G
+  | [] => Mat3G.zero
+  | t :: ts => Mat3G.add (prodOct t) (sumListOct ts)
+
+/-- Mirror `BinTree` accumulating the literal repetition-free tuples of `Fin 6`
+    (depth `6`, same structural transitions as `octDpStep`, zero matrix arithmetic). -/
+def octTuplesStep (src : BinTree (List (List (Fin 6)))) : BinTree (List (List (Fin 6))) :=
+  let t := BinTree.empty
+  let t := BinTree.pushBit List.append (List.map (fun xs => (0 : Fin 6) :: xs)) 0 src t
+  let t := BinTree.pushBit List.append (List.map (fun xs => (1 : Fin 6) :: xs)) 1 src t
+  let t := BinTree.pushBit List.append (List.map (fun xs => (2 : Fin 6) :: xs)) 2 src t
+  let t := BinTree.pushBit List.append (List.map (fun xs => (3 : Fin 6) :: xs)) 3 src t
+  let t := BinTree.pushBit List.append (List.map (fun xs => (4 : Fin 6) :: xs)) 4 src t
+  BinTree.pushBit List.append (List.map (fun xs => (5 : Fin 6) :: xs)) 5 src t
+
+def octTuplesLevel : Nat → BinTree (List (List (Fin 6)))
+  | 0 => BinTree.singleton0 [[]] 6
+  | k + 1 => octTuplesStep (octTuplesLevel k)
+
+def octTupleList (k : Nat) : List (List (Fin 6)) :=
+  BinTree.sumAll [] List.append (octTuplesLevel k)
 
 structure Cyc7 where
   c0 : Int

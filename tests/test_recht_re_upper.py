@@ -58,8 +58,14 @@ def test_transfer_rk_exact_symbolic() -> None:
 
 def test_crt_cross_check_and_json_certificates() -> None:
     import json
+    import math
     from fractions import Fraction
     from scripts import verify_high_m_exact_crt as crt
+
+    # Verify all five 26-bit CRT moduli are genuinely prime and match the exact product M
+    assert len(crt.CRT_PRIMES) == 5
+    assert all(sp.isprime(p) for p in crt.CRT_PRIMES)
+    assert math.prod(crt.CRT_PRIMES) == 1361124092852715706629727907285671442527
 
     # Independent cross-check between cyclic CRT DP and direct SymPy cyclotomic DP
     assert crt.certify_fourier_exact_rational([1, 2, 4], 7, [7], col_idx=0)[7] == Fraction(437, 360)
@@ -68,6 +74,7 @@ def test_crt_cross_check_and_json_certificates() -> None:
 
     data_path = REPO_ROOT / "data" / "fig1_upper_threshold.json"
     payload = json.loads(data_path.read_text(encoding="utf-8"))
+    assert payload["crt_primes"] == crt.CRT_PRIMES
     panel_a = payload["panel_a_diagonal_m6_to_20"]
     panel_b = payload["panel_b_super_threshold_n_gt_m"]
     assert len(panel_a) == 15

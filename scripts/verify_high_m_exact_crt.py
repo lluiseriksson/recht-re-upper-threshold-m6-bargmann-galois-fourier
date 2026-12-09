@@ -7,10 +7,11 @@
    coefficients and every A_j applies pure cyclic shifts + additions, every coefficient c_r of
    the unreduced polynomial P(z) = sum_{r=0}^{n-1} c_r z^r satisfies:
        0 <= c_r <= sum_{r=0}^{n-1} c_r = ((n-1)! / (n-m)!) * D^{m-1}.
-3. Multi-prime modular DP in F_p[z]/(z^n - 1) using five 26-bit primes whose product exceeds
-   1.3e39 > 10^6 * 18! * 9^{18}, followed by exact Chinese Remainder Theorem (CRT) reconstruction,
-   exact checksum verification sum c_r == ((n-1)! / (n-m)!) * D^{m-1}, and exact integer division
-   modulo the n-th cyclotomic polynomial Phi_n(z) confirming a constant rational integer K.
+3. Multi-prime modular DP in F_p[z]/(z^n - 1) using the five largest true 26-bit primes
+   whose product exceeds 1.361e39 > 9.8e5 * 19! * 7^{19} (the worst-case witness at m=n=20, D=7),
+   followed by exact Chinese Remainder Theorem (CRT) reconstruction, exact checksum verification
+   sum c_r == ((n-1)! / (n-m)!) * D^{m-1}, and exact integer division modulo the n-th cyclotomic
+   polynomial Phi_n(z) confirming a constant rational integer K.
 
 ZERO floating-point operations are used in the certification itself (only at the final JSON export
 for decimal display / TikZ plotting).
@@ -29,9 +30,11 @@ import numpy as np
 import sympy as sp
 
 
-# Five 26-bit primes: product M = 1,364,258,255,442,369,899,138,795,221,368,254,487,223 > 1.36e39.
+# Five largest true 26-bit primes (< 2^26 = 67,108,864), verified by sympy.isprime:
+# product M = 1,361,124,092,852,715,706,629,727,907,285,671,442,527 > 1.361e39.
 # Every intermediate sum in a single DP step is < n * D * p < 20 * 9 * 6.71e7 < 1.21e10 << 2^63.
-CRT_PRIMES = [67108859, 67108837, 67108819, 67108813, 67108789]
+CRT_PRIMES = [67108859, 67108837, 67108819, 67108777, 67108763]
+assert all(sp.isprime(p) for p in CRT_PRIMES), "CRT_PRIMES must all be prime"
 
 
 def cyclotomic_coeffs_int(n: int) -> list[int]:
@@ -144,6 +147,8 @@ def certify_fourier_exact_rational(
     """Unconditionally certify exact rational values (W_{m,n}(P_S))_{col_idx, col_idx}
     for all m in m_list using CRT over CRT_PRIMES with a priori non-negativity bound."""
     D = len(S_set)
+    assert len({s % n for s in S_set}) == D, f"Duplicate frequencies mod {n} in {S_set}"
+    assert 0 <= col_idx < D, f"col_idx {col_idx} out of range for D={D}"
     M_prod = 1
     for p in CRT_PRIMES:
         M_prod *= p

@@ -168,7 +168,7 @@ def exact_fourier_W_diag_cyclotomic(S_set: list[int], n: int, m: int, col_idx: i
 
 def verify_fourier_exact_cyclotomic_witnesses() -> dict[tuple[int, int], sp.Rational]:
     """Check 2: Zero-float exact cyclotomic Z[z]/(Phi_n(z)) verification of Fourier
-    upper-bound refutations for m = 7, 8, 9, 10, 11, 12, 13 (and super-threshold (13, 14)!)."""
+    upper-bound refutations for m = 7, 8, 9, 10, 11, 12, 13."""
     cases = [
         (7, 7, [1, 2, 4], 0, sp.Rational(437, 360)),
         (8, 8, [0, 1, 3], 1, sp.Rational(131, 105)),
@@ -193,7 +193,7 @@ def verify_fourier_exact_cyclotomic_witnesses() -> dict[tuple[int, int], sp.Rati
 def verify_galois_ramanujan_mobius_formula() -> bool:
     """Check 3: Verify the exact Mobius-partition expansion of the multivariable
     Ramanujan sum R_n(d_1, ..., d_m) = sum_{j_1..j_m distinct in Z_n} zeta_n^{sum d_r j_r}
-    against direct cyclotomic summation for m = 3, 4 and n = 5, 6, 7."""
+    against direct cyclotomic summation for m = 3 and n = 5, 6."""
     def set_partitions(elems: list[int]) -> list[list[list[int]]]:
         if not elems:
             return [[]]
