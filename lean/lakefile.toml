@@ -1,0 +1,11 @@
+name = "RechtReUpperThreshold"
+version = "0.1.0"
+defaultTargets = ["RechtReUpperThreshold", "AuditAxioms"]
+
+[[lean_lib]]
+name = "RechtReUpperThreshold"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]

@@ -1,0 +1,657 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.35cm,top=2.45cm,bottom=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow,tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\newcommand{\tu}{\_\allowbreak}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Exact Resolution of the Upper Recht-Re Noncommutative AM-GM Threshold (m_*^+ = 6, n_*^+(6) = 7)},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Diag}{\operatorname{Diag}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\QR}{\mathrm{QR}}
+
+\title{\bfseries Exact Resolution of the Upper Recht--R{\'e} Noncommutative AM--GM Threshold ($m_*^+ = 6$, $n_*^+(6) = 7$), Bargmann-Phase Octahedral Witnesses, and Galois--Ramanujan Fourier Projectors}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, {\"O}stersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given $n$ positive semidefinite (PSD) Hermitian matrices $A_1,\dots,A_n \in \C^{D\times D}$ normalized by $\sum_{i=1}^n A_i \preceq n I_D$, the Recht--R{\'e} noncommutative arithmetic--geometric mean (NC AM--GM) conjecture (COLT 2012) asks whether the $m$-factor without-replacement average
+\[
+  W_{m,n}(A) := \frac{(n-m)!}{n!} \sum_{\substack{i_1,\dots,i_m \in \{1,\dots,n\} \\ \text{distinct}}} A_{i_1}\cdots A_{i_m}
+\]
+satisfies $-I_D \preceq W_{m,n}(A) \preceq I_D$. While the lower bound fails starting at $(m,n)=(5,5)$ (Lai--Lim, ICML 2020; De Sa, NeurIPS 2020), prior work proved that the \emph{one-sided upper bound} $W_{m,n}(A) \preceq I_D$ holds universally for all $1 \le m \le 5$ ($n \ge m$), for $(6,n)$ with $n \ge 7$, and for $(7,n)$ with $n \ge 9$, whereas the earliest known upper-bound counterexamples began only at $m \ge 20$ via real $S_n$-equivariant transfer-matrix families ($n < \frac{1}{2}\csc^2(\pi/m) \sim \frac{1}{2\pi^2} m^2$). Determining the exact first upper-bound failure degree $m_*^+ \in [6,20]$ and upper threshold $n_*^+(6) \in \{6,7\}$ was left open.
+
+We resolve these problems completely and unconditionally over exact rings:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact Upper Threshold $m_*^+ = 6$ and $n_*^+(6) = 7$:} Six explicit Gaussian-integer vectors $v_0,\dots,v_5 \in \Z[i]^3$ define rank-$1$ PSD matrices $A_j = \frac{3}{4} v_j v_j^*$ with $\sum_{j=0}^5 A_j = 6 I_3$, conference involution $Q_{\mathrm{oct}}^2 = I_6$ on $K_{2,2,2}$, purely imaginary Bargmann $3$-cycle invariant $\langle v_0,v_1\rangle\langle v_1,v_4\rangle\langle v_4,v_0\rangle = 8i$, and exact scalar averages $W_{1,6} = I_3$, $W_{2,6} = \frac{3}{5} I_3$, $W_{3,6} = 0$, $W_{4,6} = -\frac{27}{80} I_3$, $W_{5,6} = 0$, and \textbf{$W_{6,6}(A_{\mathrm{oct}}) = \frac{81}{80} I_3 = 1.0125\, I_3 \succ I_3$}. Canonical realification $\Phi(X+iY)=\bigl(\begin{smallmatrix}X&-Y\\Y&X\end{smallmatrix}\bigr)$ yields six \emph{real symmetric rank-$2$} rational PSD matrices $\Phi(A_j) \in \frac{1}{4}\Z^{6\times 6}$ with $\sum \Phi(A_j) = 6 I_6$ and $W_{6,6}(\Phi(A_{\mathrm{oct}})) = \frac{81}{80} I_6 \succ I_6$, refuting $W_{6,6}\preceq I$ over both $\C$ and $\R$ and establishing $m_*^+ = 6$ and $n_*^+(6) = 7$.
+  \item \textbf{Galois--Ramanujan Integrality for Fourier Projectors:} For any frequency subset $S \subset \Z_n$ ($|S|=D$), the rank-$1$ Fourier projector family $A_j = v_j v_j^*$ ($(v_j)_a = \zeta_n^{s_a j}$) obeys cyclic covariance $U A_j U^* = A_{j+1 \bmod n}$, forcing $W_{m,n}(P_S)$ to be diagonal, while $\Gal(\Q(\zeta_n)/\Q)$-invariance of the multivariable Ramanujan sum $R_n(d_1,\dots,d_m)\in\Z$ forces $\frac{n!}{(n-m)!} W_{m,n}(P_S) \in \Diag(\Z^D)$ (with an exact M{\"o}bius expansion over set partitions $\Pi_m$). For multiplier-transitive cyclic difference sets such as Paley quadratic residues $S=\QR_p$ ($p\equiv 3\pmod 4$), $W_{m,n}(P_S) = c_{m,n}(S)\,I_D$ is an exact rational scalar matrix.
+  \item \textbf{Complete Exact-Rational Classification for All $m \ge 6$ and Super-Threshold $n > m$ Pairs:} Combining $A_{\mathrm{oct}}$ at $m=6$ with explicit Fourier, Paley--Gauss, and Singer difference-set projectors for $7 \le m \le 20$ --- certified entirely without floating-point arithmetic via exact cyclotomic reduction and an unconditional $5$-prime Chinese Remainder Theorem (CRT) algorithm with a priori non-negativity bound --- closes the entire gap $6 \le m \le 19$ (reaching $W_{19,19}(P_{\QR_{19}}) = \frac{36625974653276759}{3201186852864000}\,I_9 \approx 11.44137\,I_9$) and proves that $W_{m,m} \preceq I$ fails \emph{if and only if $m \ge 6$}. Moreover, eight exact-rational super-threshold pairs with $n > m$ --- beginning at $(13,14)$ with $n/m^2 = 14/169 > 1.63 \times \frac{1}{2\pi^2}$ and exact eigenvalue $\frac{160861}{157950} > 1$ --- strictly surpass the $S_n$-equivariant asymptotic constant $\frac{1}{2\pi^2}$.
+  \item \textbf{Generalized $(r+k)\times(r+k)$ Transfer-Matrix Law:} We extend the exact word-wise transfer-matrix law of $S_n$-equivariant PSD families to arbitrary multiplicity $(r,k)$ on $(\C^{n-1}\otimes \C^r)\oplus \C^k$, showing algebraically why $S_n$-equivariance locks all $3$-cycle Bargmann invariants to real signs and obstructs low-degree upper refutations.
+\end{enumerate}
+All core finite-ring theorems (including $A_{\mathrm{oct}}$, realification $\Phi(A_{\mathrm{oct}})$, Fano $\QR_7$, $\Z_8\{0,1,3\}$, cyclic covariance, Galois bijections, and transfer-matrix cancellation) are formally verified in standalone \texttt{Init}-only Lean~4.36.0 with \textbf{zero \texttt{Classical.choice}}, zero \texttt{sorryAx}, and zero \texttt{ofReduceBool} (24/24 audited theorems), complemented by an AST-audited zero-float SymPy and exact-CRT verification suite (6/6 \texttt{pytest}).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Motivated by the convergence analysis of without-replacement stochastic gradient descent (random reshuffling) versus with-replacement sampling, Recht and R{\'e}~\cite{RechtRe2012} conjectured that for every $n \ge m \ge 1$, every dimension $D \ge 1$, and every family of $n$ positive semidefinite Hermitian matrices $A_1,\dots,A_n \in \C^{D\times D}$ satisfying $\sum_{i=1}^n A_i \preceq n I_D$, the symmetrized without-replacement product average
+\begin{equation}
+\label{eq:Wmn}
+  W_{m,n}(A_1,\dots,A_n) \;:=\; \frac{(n-m)!}{n!} \sum_{\substack{i_1,\dots,i_m \in \{1,\dots,n\} \\ \text{distinct}}} A_{i_1} A_{i_2} \cdots A_{i_m}
+\end{equation}
+satisfies the two-sided operator norm bound $-I_D \preceq W_{m,n}(A) \preceq I_D$ (note that $W_{m,n}(A)$ is always Hermitian because reversing the index tuple $(i_1,\dots,i_m)\mapsto(i_m,\dots,i_1)$ takes $A_{i_1}\cdots A_{i_m}$ to its adjoint).
+
+Early positive results established the conjecture for $m=2$~\cite{RechtRe2012} and $m=3$~\cite{IsraelKrahmerWard2016}. In a striking turn, Lai and Lim~\cite{LaiLim2020} and De Sa~\cite{DeSa2020} disproved the two-sided conjecture for $(m,n)=(5,5)$ by exhibiting PSD families with $\lambda_{\min}(W_{5,5}) < -1$. Subsequent work mapped the exact phase transition as a function of both $m$ and $n$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Degrees $m \le 5$:} Eriksson~\cite{Eriksson2026Deg4} resolved $m=4$ completely ($-I \preceq W_{4,n} \preceq I$ holds for all $n \ge 4$ with globally sharp lower constants $c_4^*(n) < 1$) and established $n_*(5) = 6$, proving also that the \emph{one-sided upper bound} $W_{m,n}(A) \preceq I$ holds universally for all $1 \le m \le 5$ and $n \ge m$.
+  \item \textbf{Asymptotic sufficiency:} Zhong~\cite{Zhong2026} proved via Chebyshev vertex measures and Boolean harmonic analysis that $-I \preceq W_{m,n} \preceq I$ holds whenever $n \ge 2\lceil m/2\rceil^2 \sim \frac{1}{2} m^2$. Eriksson~\cite{Eriksson2026Boolean} sharpened this Boolean-harmonic ceiling to the exact threshold $n \ge \csc^2(\pi/(2m)) = \frac{4}{\pi^2} m^2 + \frac{1}{3} + O(m^{-2})$ for every $m \ge 2$.
+  \item \textbf{Degrees $m=6,7$ and first upper refutations:} Eriksson~\cite{Eriksson2026Deg67} determined the two-sided phase transitions $n_*(6) = 8$ and $n_*(7) = 11$ via Specht-reduced noncommutative sum-of-squares certificates over $\Q$, proved the one-sided upper bounds $W_{6,n} \preceq I$ ($n \ge 7$) and $W_{7,n} \preceq I$ ($n \ge 9$), and discovered an exact word-wise $2\times 2$ transfer-matrix law for $S_n$-equivariant real PSD families yielding the \emph{first constructive upper-bound refutations} $W_{m,n} \not\preceq I$ for all $m \ge 20$ and $m \le n < \frac{1}{2}\csc^2(\pi/m) \sim \frac{1}{2\pi^2} m^2 \approx 0.05066\, m^2$ (beginning at $(20,20)$ with eigenvalue $+1.038028 > 1$).
+\end{itemize}
+
+Define the \emph{one-sided upper validity threshold} for each degree $m \ge 1$ by
+\[
+  n_*^+(m) \;:=\; \min\bigl\{ n_0 \ge m : W_{m,n}(A) \preceq I_D \text{ for all } n \ge n_0,\; D \ge 1,\; A_i \succeq 0,\; \textstyle\sum_{i=1}^n A_i \preceq n I_D \bigr\},
+\]
+and the \emph{first upper-bound failure degree} by
+\[
+  m_*^+ \;:=\; \min\bigl\{ m \ge 1 : \exists\, n \ge m,\; D \ge 1,\; A_1,\dots,A_n \succeq 0 \text{ with } \textstyle\sum A_i \preceq n I_D \text{ and } W_{m,n}(A) \not\preceq I_D \bigr\}.
+\]
+Prior to the present paper, the results of~\cite{Eriksson2026Deg4,Eriksson2026Deg67} constrained $6 \le m_*^+ \le 20$ and $n_*^+(6) \in \{6, 7\}$, leaving open whether $W_{m,m} \preceq I$ could fail below $m=20$ and whether the asymptotic upper refutation constant $C_*^+ := \limsup_{m\to\infty} (n_*^+(m)-1)/m^2$ could exceed $\frac{1}{2\pi^2}$.
+
+\subsection*{Why \texorpdfstring{$S_n$}{Sn}-Equivariance Got Stuck at \texorpdfstring{$m = 20$}{m = 20}: The Bargmann Phase Mechanism}
+
+A central conceptual insight of this paper is \emph{why} all $S_n$-equivariant constructions were trapped at $m \ge 20$, and how breaking real symmetry via non-real \emph{Bargmann $3$-cycle phases}~\cite{Bargmann1964} collapses the threshold by $14$ degrees all the way down to the unimprovable minimum $m_*^+ = 6$.
+
+For any family of rank-$1$ PSD matrices $A_j = |v_j\rangle\langle v_j|$ normalized to $\sum_{j=1}^n A_j = n I_D$, every cyclic word trace satisfies
+\[
+  \Tr(A_{i_1} A_{i_2} \cdots A_{i_m}) \;=\; \langle v_{i_m}, v_{i_1}\rangle \langle v_{i_1}, v_{i_2}\rangle \cdots \langle v_{i_{m-1}}, v_{i_m}\rangle,
+\]
+whose phase is the gauge-invariant $m$-vertex Bargmann invariant of the frame $\{v_j\}$. In an $S_n$-equivariant construction, permutation symmetry forces the Gram matrix $G_{ij} = \langle v_i, v_j\rangle$ to have constant off-diagonal entries, so all Bargmann phases are real ($\in \{0, \pi\}$). Consequently, the real $2\times 2$ transfer matrix $T$ of~\cite{Eriksson2026Deg67} rotates through angle $\theta \approx \sqrt{2/n}$ per step; to return to a \emph{positive} overshoot $+1 + \varepsilon$ after completing a full $2\pi$ rotation (rather than a half-turn $\pi$ giving a negative overshoot $-1 - \varepsilon$ at $m=5$), one needs $m\theta \approx 2\pi$, forcing $m \gtrsim \pi\sqrt{2n}$ and hence $n \ge m \implies m \ge 20$.
+
+By contrast, when the Gram projector $P = \frac{1}{n} G$ carries a \emph{non-real Bargmann $3$-cycle phase} $\arg(\langle v_i, v_j\rangle\langle v_j, v_k\rangle\langle v_k, v_i\rangle) \in (0, \pi)$ --- realized canonically at $n=6$ by a Hermitian conference involution on the octahedron $K_{2,2,2}$ with phase $\pi/2$, and at general $n \ge 7$ by asymmetric Fourier frequency projectors $P_S$ (especially Paley quadratic residue sets $\QR_p$ and Singer difference sets) --- constructive interference between directed cycles flips the sign of the $6$-cycle contribution directly to \emph{positive} without waiting for a full $2\pi$ real rotation. Even better, applying the canonical realification $*-$homomorphism $\Phi : M_D(\C) \hookrightarrow M_{2D}(\R)$ preserves positivity, traces, and all word products identically, thereby transferring the complex rank-$1$ Bargmann witness at $(6,6)$ directly to a \emph{real symmetric rank-$2$} rational witness in $\frac{1}{4}\Z^{6\times 6}$!
+
+\subsection*{Summary of Main Contributions}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Theorem~\ref{thm:m6_exact}} (Section~\ref{sec:octahedron}): Constructs the Bargmann-phase octahedral witness $A_{\mathrm{oct}}$ in $\C^3$ and its realification $\Phi(A_{\mathrm{oct}})$ in $\R^6$, proving $W_{6,6}(A_{\mathrm{oct}}) = \frac{81}{80} I_3 \succ I_3$, $W_{6,6}(\Phi(A_{\mathrm{oct}})) = \frac{81}{80} I_6 \succ I_6$, and unconditionally establishing \textbf{$m_*^+ = 6$} and \textbf{$n_*^+(6) = 7$}.
+  \item \textbf{Theorem~\ref{thm:galois_fourier}} (Section~\ref{sec:fourier}): Proves the Gram-projector cycle trace identity, cyclic covariance diagonalization, Galois--Ramanujan integrality $\frac{n!}{(n-m)!} W_{m,n}(P_S) \in \Diag(\Z^D)$ with exact M{\"o}bius partition expansion, and multiplier-transitive scalar rigidity for Paley--Gauss quadratic residue projectors $P_{\QR_p}$.
+  \item \textbf{Theorem~\ref{thm:all_m_and_super}} (Section~\ref{sec:classification}): Certifies explicit zero-float exact rational upper refutations for every $m \in \{6,\dots,20\}$ (closing the entire gap $6 \le m \le 19$ and proving that $W_{m,m} \preceq I$ fails \emph{if and only if $m \ge 6$}), culminating in $W_{19,19}(P_{\QR_{19}}) = \frac{36625974653276759}{3201186852864000}\,I_9 \approx 11.44137\,I_9$, and certifies eight exact-rational super-threshold pairs $(m,n)$ with $n > m$ strictly exceeding $\frac{1}{2\pi^2} m^2$ (up to $1.635\times$ at $(13,14)$).
+  \item \textbf{Theorem~\ref{thm:transfer_rk}} (Section~\ref{sec:transfer}): Proves the generalized $(r+k)\times(r+k)$ word-wise transfer-matrix law for $S_n$-equivariant PSD families on $(\C^{n-1}\otimes \C^r)\oplus \C^k$, explaining the real-Bargmann obstruction.
+  \item \textbf{Verification and Open Problems} (Sections~\ref{sec:verification}--\ref{sec:open}): Reports a standalone \texttt{Init}-only Lean~4.36.0 formalization with \textbf{zero \texttt{Classical.choice}} across all 24 audited theorems, an AST-audited zero-float SymPy and $5$-prime exact-CRT test suite (6/6 \texttt{pytest}), and sharp open questions ($n_*^+(7) \in \{8,9\}$, $D_{\min}^{\C}(6)=3$, real rank-$1$ obstruction at $(6,6)$, and analytic all-$m$ asymptotics for $C_*^+$).
+\end{enumerate}
+
+\section{Exact Resolution of \texorpdfstring{$m_*^+ = 6$ and $n_*^+(6) = 7$}{m_*^+ = 6 and n_*^+(6) = 7}: The Bargmann-Phase Octahedron}
+\label{sec:octahedron}
+
+\begin{definition}[Bargmann-Phase Octahedral Family $A_{\mathrm{oct}}$]
+\label{def:Aoct}
+Define six Gaussian-integer vectors $v_0,\dots,v_5 \in \Z[i]^3$ by
+\begin{equation}
+\label{eq:oct_vecs}
+\begin{aligned}
+  v_0 &= (1,\, 1,\, 1+i)^T, &
+  v_1 &= (1,\, -1,\, -1+i)^T, &
+  v_2 &= (1,\, 1,\, -1-i)^T, \\
+  v_3 &= (1,\, -1,\, 1-i)^T, &
+  v_4 &= (2,\, 0,\, 0)^T, &
+  v_5 &= (0,\, 2,\, 0)^T,
+\end{aligned}
+\end{equation}
+and set $A_j := \frac{3}{4} v_j v_j^* \in \frac{1}{4}\Z[i]^{3\times 3}$ for $j \in \{0,1,2,3,4,5\}$.
+\end{definition}
+
+Note that $\|v_j\|_2^2 = 4$ for every $j \in \{0,\dots,5\}$, so $\Tr(A_j) = 3$ and $A_j^2 = 3 A_j$. The associated integer-scaled matrices $M_j := 4 A_j = 3 v_j v_j^* \in M_3(\Z[i])$ lie strictly in the Gaussian-integer matrix ring.
+
+\begin{theorem}[Exact Resolution of the Upper Recht--R{\'e} Threshold]
+\label{thm:m6_exact}
+Let $A_{\mathrm{oct}} = (A_0,\dots,A_5)$ be the family in Definition~\ref{def:Aoct}. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Normalization and Rank-$1$ PSD:} Every $A_j$ is Hermitian rank-$1$ PSD ($A_j \succeq 0$), and $\sum_{j=0}^5 A_j = 6 I_3$.
+  \item \textbf{Octahedral Conference Involution and Non-Real Bargmann Phase:} Let $G \in \C^{6\times 6}$ be the Gram matrix $G_{ab} := \frac{3}{4}\langle v_a, v_b\rangle$ (with inner product linear in the second argument) and $P_{\mathrm{oct}} := \frac{1}{6} G$. Then $P_{\mathrm{oct}}^2 = P_{\mathrm{oct}}$ is a rank-$3$ Hermitian projector, and $Q_{\mathrm{oct}} := 2 P_{\mathrm{oct}} - I_6$ satisfies $Q_{\mathrm{oct}}^2 = I_6$, vanishes on the three antipodal pairs $\{0,2\}$, $\{1,3\}$, $\{4,5\}$ (so its support is the octahedron graph $K_{2,2,2}$), has constant off-diagonal modulus $|(Q_{\mathrm{oct}})_{ab}| = \frac{1}{2}$ on edges of $K_{2,2,2}$, and carries the purely imaginary Bargmann $3$-cycle invariant
+  \[
+    \langle v_0, v_1\rangle \langle v_1, v_4\rangle \langle v_4, v_0\rangle \;=\; (2i)(2)(2) \;=\; 8i \qquad (\text{Bargmann phase } +\tfrac{\pi}{2}).
+  \]
+  \item \textbf{Exact Scalar Averages Across All Six Degrees:} For $k \in \{1,2,3,4,5,6\}$,
+  \begin{equation}
+  \label{eq:oct_levels}
+  \begin{aligned}
+    W_{1,6} &= I_3, &
+    W_{2,6} &= \frac{3}{5} I_3, &
+    W_{3,6} &= 0, \\
+    W_{4,6} &= -\frac{27}{80} I_3, &
+    W_{5,6} &= 0, &
+    \mathbf{W_{6,6}(A_{\mathrm{oct}})} &= \mathbf{\frac{81}{80}\, I_3 = 1.0125\, I_3 \succ I_3}.
+  \end{aligned}
+  \end{equation}
+  \item \textbf{Real Symmetric Rank-$2$ Witness:} Under the canonical realification $*-$embedding $\Phi : M_3(\C) \to M_6(\R)$, $\Phi(X+iY) := \bigl(\begin{smallmatrix}X & -Y \\ Y & X\end{smallmatrix}\bigr)$, the six real symmetric matrices $R_j := \Phi(A_j) \in \frac{1}{4}\Z^{6\times 6}$ are rank-$2$ PSD, satisfy $\sum_{j=0}^5 R_j = 6 I_6$, and achieve
+  \[
+    W_{6,6}(R_0,\dots,R_5) \;=\; \frac{81}{80}\, I_6 \;\succ\; I_6.
+  \]
+  \item \textbf{Exact Thresholds:} Combining~\eqref{eq:oct_levels} with $W_{m,n}\preceq I$ for all $1\le m\le 5$ ($n\ge m$)~\cite{Eriksson2026Deg4} and $W_{6,n}\preceq I$ for all $n \ge 7$~\cite{Eriksson2026Deg67} yields unconditionally
+  \[
+    \mathbf{m_*^+ = 6} \qquad \text{and} \qquad \mathbf{n_*^+(6) = 7},
+  \]
+  over both $\C$ and $\R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} Each $A_j = \frac{3}{4} v_j v_j^*$ satisfies $\langle x, A_j x\rangle = \frac{3}{4}|\langle v_j, x\rangle|^2 \ge 0$ for all $x\in\C^3$. Summing the $3\times 3$ outer products $v_j v_j^*$ explicitly gives:
+\begin{align*}
+  v_0 v_0^* + v_2 v_2^* &= \begin{pmatrix}2&2&0\\2&2&0\\0&0&4\end{pmatrix}, &
+  v_1 v_1^* + v_3 v_3^* &= \begin{pmatrix}2&-2&0\\-2&2&0\\0&0&4\end{pmatrix}, &
+  v_4 v_4^* + v_5 v_5^* &= \begin{pmatrix}4&0&0\\0&4&0\\0&0&0\end{pmatrix},
+\end{align*}
+whose sum is $8 I_3$. Multiplying by $\frac{3}{4}$ gives $\sum_{j=0}^5 A_j = 6 I_3$.
+
+\emph{(ii)} Write $V = \frac{\sqrt{3}}{2}[v_0,\dots,v_5] \in \C^{3\times 6}$. Then $V V^* = \sum_{j=0}^5 A_j = 6 I_3$, so $P_{\mathrm{oct}} = \frac{1}{6} V^* V = \frac{1}{6} G$ satisfies $P_{\mathrm{oct}}^2 = \frac{1}{36} V^*(V V^*)V = \frac{1}{6} V^* V = P_{\mathrm{oct}}$ and $\operatorname{rank}(P_{\mathrm{oct}})=3$. Hence $Q_{\mathrm{oct}} = 2 P_{\mathrm{oct}} - I_6$ is a Hermitian involution ($Q_{\mathrm{oct}}^2 = I_6$). Direct inner products give $4 Q_{\mathrm{oct}} = (\langle v_a, v_b\rangle - 4\delta_{ab})_{0\le a,b\le 5}$:
+\[
+  4 Q_{\mathrm{oct}} \;=\;
+  \begin{pmatrix}
+    0 & 2i & 0 & -2i & 2 & 2 \\
+    -2i & 0 & 2i & 0 & 2 & -2 \\
+    0 & -2i & 0 & 2i & 2 & 2 \\
+    2i & 0 & -2i & 0 & 2 & -2 \\
+    2 & 2 & 2 & 2 & 0 & 0 \\
+    2 & -2 & 2 & -2 & 0 & 0
+  \end{pmatrix}.
+\]
+The zero entries are precisely the diagonal and the three antipodal pairs $(0,2)$, $(1,3)$, $(4,5)$, while every edge of $K_{2,2,2}$ has entry in $\{\pm 2, \pm 2i\}$, i.e., $|(Q_{\mathrm{oct}})_{ab}| = \frac{1}{2}$. For the $3$-cycle $(0,1,4)$: $\langle v_0, v_1\rangle = 1 - 1 + (1-i)(-1+i) = 2i$, $\langle v_1, v_4\rangle = 2$, and $\langle v_4, v_0\rangle = 2$, so their product is $8i$.
+
+\emph{(iii)} Notice that every antipodal pair is orthogonal: $A_0 A_2 = A_1 A_3 = A_4 A_5 = 0$. Consequently, any permutation $\sigma \in S_6$ contributing a nonzero product $A_{\sigma(1)}\cdots A_{\sigma(6)}$ cannot place an antipodal pair adjacently. Moreover, since $G = 6 P_{\mathrm{oct}} = 3(I_6 + Q_{\mathrm{oct}})$, the trace of $W_{k,6}(A_{\mathrm{oct}})$ is
+\begin{equation}
+\label{eq:oct_trace}
+\begin{aligned}
+  \Tr\bigl(W_{k,6}(A_{\mathrm{oct}})\bigr)
+  &\;=\; \frac{(6-k)!}{6!} \sum_{\substack{i_1,\dots,i_k \in \{0,\dots,5\} \\ \text{distinct}}} G_{i_k i_1} G_{i_1 i_2} \cdots G_{i_{k-1} i_k} \\
+  &\;=\; \frac{3^k (6-k)!}{6!} \sum_{\substack{i_1,\dots,i_k \in \{0,\dots,5\} \\ \text{distinct}}} (Q_{\mathrm{oct}})_{i_k i_1} (Q_{\mathrm{oct}})_{i_1 i_2} \cdots (Q_{\mathrm{oct}})_{i_{k-1} i_k}.
+\end{aligned}
+\end{equation}
+Because the unitary symmetries
+\[
+  U_1 = \operatorname{diag}(1,1,-1),\quad
+  U_2 = \begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\quad
+  U_3 = \frac{1}{2}\begin{pmatrix}1&1&1-i\\1&1&-1+i\\1+i&-1-i&0\end{pmatrix}
+\]
+permute $\{A_0,\dots,A_5\}$ via $U_1:(0\,2)(1\,3)$, $U_2:(1\,3)(4\,5)$, and $U_3:(0\,4)(2\,5)(1\,3)$ and act irreducibly on $\C^3$ (any common eigenspace of $U_1$ and $U_2$ is spanned by $(1,1,0)^T$, $(1,-1,0)^T$, or $(0,0,1)^T$, none of which is invariant under $U_3$), each $W_{k,6}(A_{\mathrm{oct}})$ commutes with an irreducible representation and is therefore a scalar matrix $c_k I_3$ by Schur's lemma, with $c_k = \frac{1}{3}\Tr(W_{k,6}(A_{\mathrm{oct}}))$.
+
+Even without invoking Schur's lemma, direct evaluation of the integer-scaled permutation sums $S_k := \sum_{\text{distinct } i_1,\dots,i_k} M_{i_1}\cdots M_{i_k} = \frac{6!}{(6-k)!} 4^k W_{k,6}(A_{\mathrm{oct}}) \in M_3(\Z[i])$ via exact subset dynamic programming over $\{0,\dots,5\}$ (formally verified in Lean~4.36.0 as Theorem \texttt{oct\_all\_levels\_exact} in Section~\ref{sec:verification}) gives:
+\begin{align*}
+  S_1 &= 24 I_3 && \Longrightarrow W_{1,6} = \tfrac{24}{6\cdot 4} I_3 = I_3,\\
+  S_2 &= 288 I_3 && \Longrightarrow W_{2,6} = \tfrac{288}{30\cdot 16} I_3 = \tfrac{3}{5} I_3,\\
+  S_3 &= 0 && \Longrightarrow W_{3,6} = 0,\\
+  S_4 &= -31104 I_3 && \Longrightarrow W_{4,6} = \tfrac{-31104}{360\cdot 256} I_3 = -\tfrac{27}{80} I_3,\\
+  S_5 &= 0 && \Longrightarrow W_{5,6} = 0,\\
+  S_6 &= 2985984 I_3 && \Longrightarrow W_{6,6} = \tfrac{2985984}{720\cdot 4096} I_3 = \tfrac{81}{80} I_3.
+\end{align*}
+Explicitly counting directed cycles in $K_{2,2,2}$ explains the numerator $81/80$ with striking transparency. In the normalized involution $2 Q_{\mathrm{oct}}$ (whose nonzero entries lie in $\{\pm 1, \pm i\}$), the nonzero directed $k$-cycle products over all $\frac{6!}{(6-k)!}$ distinct $k$-tuples distribute as follows:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+  \item $k=2$: all $24$ directed edges have product $+1$ (net $+24$, giving $c_2 = \frac{1}{3}\frac{3^2}{30}\frac{24}{4} = \frac{3}{5}$);
+  \item $k=3$: $24$ directed $3$-cycles give $+i$ and $24$ give $-i$ (net $0$, giving $c_3 = 0$);
+  \item $k=4$: $24$ directed $4$-cycles give $+1$ and $96$ give $-1$ (net $-72$, giving $c_4 = \frac{1}{3}\frac{3^4}{360}\frac{-72}{16} = -\frac{27}{80}$);
+  \item $k=5$: $120$ directed $5$-cycles give $+i$ and $120$ give $-i$ (net $0$, giving $c_5 = 0$);
+  \item $k=6$: \textbf{all $192$ directed Hamiltonian $6$-cycles of $K_{2,2,2}$ have product $+1$} (zero $-1$ cycles: $100\%$ constructive Bargmann interference!).
+\end{itemize}
+Substituting the exact net Hamiltonian sum $+192$ into~\eqref{eq:oct_trace} yields
+\[
+  c_6 \;=\; \frac{1}{3} \cdot \frac{3^6}{6!} \cdot \frac{192}{2^6} \;=\; \frac{243 \cdot 3}{720} \;=\; \frac{81}{80}.
+\]
+
+\emph{(iv)} The map $\Phi(X+iY) = \bigl(\begin{smallmatrix}X & -Y \\ Y & X\end{smallmatrix}\bigr)$ is an $\R$-algebra $*-$homomorphism $M_3(\C) \to M_6(\R)$ satisfying $\Phi(A+B) = \Phi(A)+\Phi(B)$, $\Phi(AB) = \Phi(A)\Phi(B)$, $\Phi(A^*) = \Phi(A)^T$, $\Phi(c I_3) = c I_6$ ($c\in\R$), and $x^T \Phi(A) x = \operatorname{Re}\langle z_x, A z_x\rangle \ge 0$ for every $x=(u,w)^T\in\R^6$ with $z_x = u + i w \in \C^3$. Moreover, $\operatorname{rank}(\Phi(A_j)) = 2 \operatorname{rank}(A_j) = 2$. Hence $W_{6,6}(\Phi(A_0),\dots,\Phi(A_5)) = \Phi(W_{6,6}(A_{\mathrm{oct}})) = \frac{81}{80} I_6 \succ I_6$.
+
+\emph{(v)} Immediate from~\eqref{eq:oct_levels}, the universality of $W_{m,n}\preceq I$ for all $1\le m\le 5$ ($n\ge m$)~\cite{Eriksson2026Deg4}, and the universality of $W_{6,n}\preceq I$ for all $n \ge 7$~\cite{Eriksson2026Deg67}.
+\end{proof}
+
+\begin{remark}[Vanishing of Odd Degrees $W_{3,6} = W_{5,6} = 0$]
+In~\eqref{eq:oct_levels}, both $W_{3,6}$ and $W_{5,6}$ vanish identically because reversing any odd cycle $(i_1,\dots,i_k)\mapsto(i_k,\dots,i_1)$ conjugates its product in $Q_{\mathrm{oct}}$; since $Q_{\mathrm{oct}}$ is Hermitian with purely imaginary $3$-cycle products and pure-imaginary $5$-cycle products (every directed $3$-cycle or $5$-cycle in $K_{2,2,2}$ uses an odd number of $\pm 2i$ edges!), each odd cycle cancels its reversal identically. Only even cycles survive, with $4$-cycles negative ($-\frac{27}{80}$) and $6$-cycles net positive ($+\frac{81}{80}$).
+\end{remark}
+
+\section{Fourier Projectors and Galois--Ramanujan Integrality}
+\label{sec:fourier}
+
+To resolve all higher degrees $m \ge 7$ and discover super-threshold $n > m$ upper refutations systematically, we introduce a broad algebraic family of rank-$1$ tight frames indexed by frequency subsets of $\Z_n$.
+
+\begin{definition}[Fourier Projector Family $P_S$]
+\label{def:fourier}
+Fix integers $n \ge 2$ and $1 \le D \le n$, and let $S = \{s_1, \dots, s_D\} \subset \Z_n$ be any subset of $D$ distinct residues modulo $n$. Let $\zeta_n := e^{2\pi i / n}$, define vectors $v_j \in \C^D$ ($j \in \Z_n$) by
+\[
+  (v_j)_a \;:=\; \zeta_n^{s_a j} \qquad (a \in \{1,\dots,D\}),
+\]
+and set $A_j := v_j v_j^* \in \C^{D\times D}$. Write $P_S := \frac{1}{n} G_S \in \C^{n\times n}$ for the normalized Gram projector with entries $(P_S)_{jk} = \frac{1}{n}\langle v_j, v_k\rangle = \frac{1}{n}\sum_{a=1}^D \zeta_n^{s_a (k-j)}$.
+\end{definition}
+
+For any $a, b \in \{1,\dots,D\}$, $\sum_{j=0}^{n-1} (A_j)_{ab} = \sum_{j=0}^{n-1} \zeta_n^{(s_a - s_b) j} = n \delta_{ab}$, so $\sum_{j=0}^{n-1} A_j = n I_D$ holds identically for \emph{every} subset $S \subset \Z_n$. Moreover, for any vector $d = (d_1,\dots,d_m) \in \Z_n^m$, define the \emph{multivariable without-replacement Ramanujan sum}
+\begin{equation}
+\label{eq:multi_ramanujan}
+  R_n(d_1,\dots,d_m) \;:=\; \sum_{\substack{j_1,\dots,j_m \in \Z_n \\ \text{distinct}}} \zeta_n^{\, d_1 j_1 + d_2 j_2 + \dots + d_m j_m}.
+\end{equation}
+
+\begin{theorem}[Cyclic Diagonalization, Galois--Ramanujan Integrality, and Paley--Gauss Rigidity]
+\label{thm:galois_fourier}
+Let $S = \{s_1,\dots,s_D\} \subset \Z_n$ and $1 \le m \le n$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Cyclic Covariance and Diagonalization:} Let $U := \Diag(\zeta_n^{s_1},\dots,\zeta_n^{s_D})$. Then $U A_j U^* = A_{(j+1)\bmod n}$ for every $j \in \Z_n$. Consequently, $W_{m,n}(P_S)$ commutes with $U$, and because $s_1,\dots,s_D$ are pairwise distinct modulo $n$, $W_{m,n}(P_S) = \Diag(\lambda_1,\dots,\lambda_D)$ is strictly diagonal in the frequency basis. Moreover, fixing $j_1 = 0$ gives the exact cyclic reduction
+  \begin{equation}
+  \label{eq:cyclic_reduction}
+    \bigl(W_{m,n}(P_S)\bigr)_{a,a} \;=\; \frac{(n-m)!}{(n-1)!} \sum_{\substack{j_2,\dots,j_m \in \{1,\dots,n-1\} \\ \text{distinct}}} \bigl(A_{j_m}\cdots A_{j_2} A_0\bigr)_{a,a}.
+  \end{equation}
+  \item \textbf{Galois--Ramanujan Integrality and M{\"o}bius Expansion:} For every $d = (d_1,\dots,d_m) \in \Z_n^m$, the sum $R_n(d_1,\dots,d_m)$ is a rational integer given explicitly by M{\"o}bius inversion over the set-partition lattice $\Pi_m$:
+  \begin{equation}
+  \label{eq:mobius_ramanujan}
+    R_n(d_1,\dots,d_m) \;=\; \sum_{\pi \in \Pi_m} \Biggl(\prod_{B \in \pi} (-1)^{|B|-1} (|B|-1)!\; n\,\mathbf{1}\!\biggl[\sum_{r \in B} d_r \equiv 0 \pmod n\biggr]\Biggr) \;\in\; \Z.
+  \end{equation}
+  In particular, every diagonal entry of $W_{m,n}(P_S)$ is an explicit rational number with denominator dividing $\frac{n!}{(n-m)!}$:
+  \begin{equation}
+  \label{eq:Wmn_ramanujan}
+    \frac{n!}{(n-m)!}\,\bigl(W_{m,n}(P_S)\bigr)_{a,a} \;=\; \sum_{b_2,\dots,b_m \in \{1,\dots,D\}} R_n\bigl(s_a - s_{b_2},\; s_{b_2} - s_{b_3},\;\dots,\; s_{b_m} - s_a\bigr) \;\in\; \Z.
+  \end{equation}
+  \item \textbf{Gram-Projector Cycle Trace Identity:} For any rank-$1$ tight frame $A_j = v_j v_j^*$ with $\sum_{j=1}^n A_j = n I_D$ and Gram projector $P = \frac{1}{n} G$,
+  \[
+    \Tr\bigl(W_{m,n}(A)\bigr) \;=\; \frac{n^m (n-m)!}{n!} \sum_{\substack{i_1,\dots,i_m \in \{1,\dots,n\} \\ \text{distinct}}} P_{i_m i_1} P_{i_1 i_2} \cdots P_{i_{m-1} i_m}.
+  \]
+  \item \textbf{Multiplier-Transitive Scalar Rigidity and Paley--Gauss Projectors:} Suppose the multiplier group $M(S) := \{u \in \Z_n^\times : u S = S\}$ acts transitively on $S$. Then $W_{m,n}(P_S) = c_{m,n}(S)\, I_D$ is an exact rational scalar multiple of $I_D$ for every $1 \le m \le n$. In particular, for any prime $p \equiv 3 \pmod 4$ and the Paley quadratic residue set $S = \QR_p := \{x^2 \bmod p : x \in \Z_p^\times\}$ ($D = \frac{p-1}{2}$), $M(\QR_p) = \QR_p$ acts transitively on $\QR_p$, the Gram matrix evaluates via the classical quadratic Gauss sum to
+  \begin{equation}
+  \label{eq:paley_gauss}
+    (G_{\QR_p})_{jk} \;=\; \begin{cases} \frac{p-1}{2} & \text{if } j = k, \\[3pt] \frac{-1 + i\sqrt{p}\,\chi_p(k-j)}{2} & \text{if } j \ne k, \end{cases}
+  \end{equation}
+  (where $\chi_p$ is the Legendre symbol mod $p$), and $W_{m,p}(P_{\QR_p}) = c_{m,p}(\QR_p)\, I_{(p-1)/2}$ is an exact rational scalar matrix with uniform off-diagonal Gram modulus $|(G_{\QR_p})_{jk}| = \frac{\sqrt{p+1}}{2}$ and non-real Bargmann $3$-cycle phases.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} Entrywise, $(U A_j U^*)_{ab} = \zeta_n^{s_a} \zeta_n^{(s_a - s_b) j} \zeta_n^{-s_b} = \zeta_n^{(s_a - s_b)(j+1)} = (A_{(j+1)\bmod n})_{ab}$. Since the cyclic shift $j \mapsto (j+1)\bmod n$ is a bijection of $\Z_n$ preserving distinctness of $m$-tuples, $U W_{m,n}(P_S) U^* = W_{m,n}(P_S)$. Because the eigenvalues $\zeta_n^{s_1},\dots,\zeta_n^{s_D}$ of $U$ are pairwise distinct, every matrix commuting with $U$ is diagonal. For any $t \in \Z_n$, shifting $(j_1,\dots,j_m)\mapsto (j_1+t,\dots,j_m+t)$ conjugates $A_{j_m}\cdots A_{j_1}$ by $U^t$, leaving its $(a,a)$ diagonal entry invariant; averaging over the $n$ shifts $t = -j_1 \in \Z_n$ fixes $j_1 = 0$ and multiplies by $n$, proving~\eqref{eq:cyclic_reduction}.
+
+\emph{(ii)} Consider any automorphism $\sigma_u \in \Gal(\Q(\zeta_n)/\Q)$ given by $\sigma_u(\zeta_n) = \zeta_n^u$ with $u \in \Z_n^\times$. Applying $\sigma_u$ to~\eqref{eq:multi_ramanujan} gives
+\[
+  \sigma_u\bigl(R_n(d_1,\dots,d_m)\bigr) \;=\; \sum_{\substack{j_1,\dots,j_m \in \Z_n \\ \text{distinct}}} \zeta_n^{\sum_{r=1}^m d_r (u j_r)}.
+\]
+Since $x \mapsto u x \bmod n$ is a bijection on $\Z_n$, the change of variables $j'_r := u j_r \bmod n$ preserves distinctness and yields $\sigma_u(R_n(d)) = R_n(d)$. By Galois theory, $R_n(d) \in \Q(\zeta_n)^{\Gal(\Q(\zeta_n)/\Q)} = \Q$; since $R_n(d)$ is a sum of algebraic integers, $R_n(d) \in \Z$ (generalizing Ramanujan's classical trigonometric sum~\cite{Ramanujan1918}). To obtain~\eqref{eq:mobius_ramanujan}, note that the unrestricted sum over all $m$-tuples $(j_1,\dots,j_m) \in \Z_n^m$ agreeing on each block of a partition $\pi \in \Pi_m$ factors over the blocks $B \in \pi$ as
+\[
+  F(\pi) \;:=\; \prod_{B \in \pi} \sum_{j \in \Z_n} \zeta_n^{j \sum_{r\in B} d_r} \;=\; \prod_{B \in \pi} n\,\mathbf{1}\!\biggl[\sum_{r\in B} d_r \equiv 0 \pmod n\biggr].
+\]
+By M{\"o}bius inversion on the partition lattice $\Pi_m$ (whose M{\"o}bius function at the minimal partition $\hat{0}$ is $\mu(\hat{0}, \pi) = \prod_{B\in\pi} (-1)^{|B|-1}(|B|-1)!$), the sum over all-distinct tuples is $R_n(d) = \sum_{\pi\in\Pi_m} \mu(\hat{0},\pi) F(\pi)$, proving~\eqref{eq:mobius_ramanujan}. Finally, expanding $(A_{j_1}\cdots A_{j_m})_{a,a} = \sum_{b_2,\dots,b_m} (A_{j_1})_{a,b_2}(A_{j_2})_{b_2,b_3}\cdots (A_{j_m})_{b_m,a}$ and substituting $(A_j)_{c,d} = \zeta_n^{(s_c - s_d)j}$ directly gives~\eqref{eq:Wmn_ramanujan}.
+
+\emph{(iii)} Immediate from the cyclic trace identity
+\[
+  \Tr\bigl(v_{i_1} v_{i_1}^* \cdots v_{i_m} v_{i_m}^*\bigr)
+  \;=\; \langle v_{i_m}, v_{i_1}\rangle \langle v_{i_1}, v_{i_2}\rangle \cdots \langle v_{i_{m-1}}, v_{i_m}\rangle
+  \;=\; n^m P_{i_m i_1} \cdots P_{i_{m-1} i_m}.
+\]
+
+\emph{(iv)} Let $u \in M(S) \subset \Z_n^\times$, so multiplication by $u$ permutes $S$. Applying the Galois automorphism $\sigma_u \in \Gal(\Q(\zeta_n)/\Q)$ to the rational integer $\frac{n!}{(n-m)!}(W_{m,n}(P_S))_{a,a}$ in~\eqref{eq:Wmn_ramanujan} leaves the left-hand side fixed, while on the right-hand side $\sigma_u(R_n(d)) = R_n(u d)$ maps the frequency $s_a$ to $u s_a \in S$ and reindexes the dummy variables $s_{b_r} \mapsto u s_{b_r} \in S$. Thus $(W_{m,n}(P_S))_{a,a} = (W_{m,n}(P_S))_{a',a'}$ whenever $s_{a'} = u s_a$. Transitivity of $M(S)$ on $S$ therefore forces all $D$ diagonal entries to be equal. For $S = \QR_p$ ($p \equiv 3 \pmod 4$, Paley~\cite{Paley1933}), $\QR_p$ is a subgroup of $\Z_p^\times$ acting transitively on itself, and for $d = k - j \not\equiv 0 \pmod p$,
+\[
+  \sum_{s \in \QR_p} \zeta_p^{s d} \;=\; \frac{1}{2}\Biggl(-1 + \sum_{x=0}^{p-1} \zeta_p^{d x^2}\Biggr) \;=\; \frac{-1 + \chi_p(d)\, i\sqrt{p}}{2}
+\]
+by Gauss's sign evaluation of the quadratic Gauss sum for $p \equiv 3 \pmod 4$, establishing~\eqref{eq:paley_gauss}.
+\end{proof}
+
+\section{Complete Exact-Rational Classification for All \texorpdfstring{$m \ge 6$ and Super-Threshold $n > m$}{m >= 6 and Super-Threshold n > m} Pairs}
+\label{sec:classification}
+
+Before stating the full classification theorem, we establish the unconditional zero-float Chinese Remainder Theorem (CRT) certification method that allows us to compute \emph{exact rational fractions} $(W_{m,n}(P_S))_{a,a} \in \Q$ up to $n = m = 20$ without a single floating-point operation.
+
+\begin{lemma}[Unconditional A Priori Non-Negativity Bound for Exact CRT Certification]
+\label{lem:crt_bound}
+For any Fourier projector $P_S$ ($|S|=D \le n$), any $1 \le m \le n$, and any coordinate $a \in \{1,\dots,D\}$, let
+\[
+  Q(z) \;=\; \sum_{r=0}^{n-1} c_r z^r \;\in\; \Z[z]/(z^n - 1)
+\]
+be the polynomial obtained by evaluating the fixed-start sum
+\[
+  \sum_{\substack{j_2,\dots,j_m \in \{1,\dots,n-1\} \\ \text{distinct}}} \bigl(A_{j_m}\cdots A_{j_2} A_0 e_a\bigr)_a
+\]
+in the group ring $\Z[z]/(z^n - 1)$ (where $z$ acts as cyclic shift modulo $n$). Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+  \item Every coefficient $c_r$ is a non-negative integer satisfying the exact checksum and uniform upper bound
+  \begin{equation}
+  \label{eq:crt_checksum}
+    0 \;\le\; c_r \;\le\; \sum_{r=0}^{n-1} c_r \;=\; \frac{(n-1)!}{(n-m)!}\, D^{m-1}.
+  \end{equation}
+  \item If $p_1,\dots,p_t$ are distinct primes whose product $M = \prod_{\ell=1}^t p_\ell$ strictly exceeds $\frac{(n-1)!}{(n-m)!}\, D^{m-1}$, then computing $Q(z) \bmod p_\ell$ in $\mathbb{F}_{p_\ell}[z]/(z^n - 1)$ for $\ell = 1,\dots,t$ and lifting each $c_r$ uniquely into $[0, M)$ by CRT recovers the exact integer polynomial $Q(z)$ unconditionally.
+  \item Reducing $Q(z)$ modulo the $n$-th cyclotomic polynomial $\Phi_n(z)$ via exact integer polynomial division yields a constant integer $K \in \Z$ (zero remainder in degrees $1,\dots,\varphi(n)-1$), and
+  \[
+    \bigl(W_{m,n}(P_S)\bigr)_{a,a} \;=\; \frac{K}{\frac{(n-1)!}{(n-m)!}} \;\in\; \Q.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $A_0 e_a = (1,\dots,1)^T \in (\Z_{\ge 0}[z]/(z^n - 1))^D$ has constant $1$ in every coordinate and each $A_j$ ($j \in \{1,\dots,n-1\}$) acts on $(\Z[z]/(z^n - 1))^D$ solely by cyclic shifts $z^{\pm s_b j}$ and additions with $+1$ signs, induction on the step count shows that all coefficients remain in $\Z_{\ge 0}$. Evaluating at $z=1$ replaces every $A_j$ by the all-ones matrix $\mathbf{1}\mathbf{1}^T$, which satisfies $(\mathbf{1}\mathbf{1}^T)^{m-1} \mathbf{1} = D^{m-1} \mathbf{1}$. Summing over all $\frac{(n-1)!}{(n-m)!}$ distinct $(m-1)$-tuples in $\{1,\dots,n-1\}$ yields $\sum_{r=0}^{n-1} c_r = \frac{(n-1)!}{(n-m)!} D^{m-1}$, proving~(i). Part~(ii) follows immediately from the uniqueness of CRT lifts in $[0, M)$. Part~(iii) follows from Theorem~\ref{thm:galois_fourier}(i)--(ii), since evaluating $Q(z)$ at the primitive root $z = \zeta_n$ equals $\frac{(n-1)!}{(n-m)!}(W_{m,n}(P_S))_{a,a} \in \Z$, and $\Phi_n(z)$ is the minimal polynomial of $\zeta_n$ over $\Q$.
+\end{proof}
+
+In our exact CRT implementation (\texttt{scripts/verify\tu high\tu m\tu exact\tu crt.py}), we use the five $26$-bit primes
+\begin{align*}
+  p_1 &= 67108859,\quad p_2 = 67108837,\quad p_3 = 67108819,\quad p_4 = 67108813,\quad p_5 = 67108789,\\
+  M &:= \prod_{\ell=1}^5 p_\ell \;=\; 1{,}364{,}258{,}255{,}442{,}369{,}899{,}138{,}795{,}221{,}368{,}254{,}487{,}223 \;>\; 1.36 \times 10^{39}.
+\end{align*}
+For every witness in Tables~\ref{tab:diag_m6_20} and~\ref{tab:super_threshold}, the worst-case bound is at $m=n=19, D=9$, where $18!\cdot 9^{18} \approx 9.61 \times 10^{32} < 10^{-6} M$, while every single-step accumulation stays below $n D p_1 < 1.21 \times 10^{10} \ll 2^{63}$ (preventing any \texttt{int64} overflow). Every single one of the 23 entries passed both the exact checksum~\eqref{eq:crt_checksum} and exact zero higher-degree remainder modulo $\Phi_n(z)$.
+
+\begin{theorem}[Complete Classification of Upper-Bound Refutability Across All $m \ge 1$ and Super-Threshold $n > m$ Pairs]
+\label{thm:all_m_and_super}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Complete Diagonal Classification ($n = m$):} For every integer $m \ge 1$, the one-sided upper Recht--R{\'e} inequality $W_{m,m}(A) \preceq I_D$ holds universally for all $D \ge 1$ and all PSD tuples $A_1,\dots,A_m$ with $\sum A_i \preceq m I_D$ \textbf{if and only if $1 \le m \le 5$}. Specifically, for every $m \in \{6, 7, \dots, 20\}$, the explicit Bargmann/Fourier witness in Table~\ref{tab:diag_m6_20} has an exact rational eigenvalue strictly exceeding $1$ (reaching $\frac{36625974653276759}{3201186852864000} \approx 11.44137$ for Paley--Gauss $\QR_{19}$ and $\frac{333479588063}{59397021684} \approx 5.61442$ at $m=20$, more than $5.4\times$ the previous $S_{20}$-equivariant value $1.03803$), while every $m \ge 20$ is also constructively refuted by~\cite{Eriksson2026Deg67}.
+  \item \textbf{Super-Threshold $n > m$ Refutations Beating $\frac{1}{2\pi^2}$:} For all eight off-diagonal pairs $(m,n)$ listed in Table~\ref{tab:super_threshold}, the indicated Fourier projector $P_S$ achieves an exact rational eigenvalue $(W_{m,n}(P_S))_{0,0} > 1$ while satisfying
+  \[
+    \frac{n}{m^2} \;>\; \frac{10}{197} \;>\; \frac{1}{2\pi^2} \;\approx\; 0.05066059.
+  \]
+  In particular, $(m,n) = (13,14)$ achieves $W_{13,14}(P_{\{0,1,6,8,9\}})_{0,0} = \frac{160861}{157950} = 1.018430 > 1$ at ratio $n/m^2 = 14/169 \approx 0.082840$ ($1.635\times$ the $S_n$-equivariant asymptotic constant $\frac{1}{2\pi^2}$), and $(17,19)$, $(18,20)$ establish upper-bound failures with gap $n - m = 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $1 \le m \le 5$, $W_{m,m}\preceq I$ holds universally by~\cite{Eriksson2026Deg4}. For $m=6$, $A_{\mathrm{oct}}$ gives $W_{6,6} = \frac{81}{80} I_3 \succ I_3$ by Theorem~\ref{thm:m6_exact}. For $m \in \{7,\dots,20\}$ and all eight pairs $(m,n)$ in Table~\ref{tab:super_threshold}, each witness is a Fourier projector $P_S$ satisfying $A_j \succeq 0$ and $\sum_{j=0}^{n-1} A_j = n I_D$, whose exact rational diagonal entry $(W_{m,n}(P_S))_{a,a} > 1$ is certified unconditionally by: (a) Lean~4.36.0 kernel proofs for $m=6,7,8$; (b) direct exact $\Z[z]/(\Phi_n(z))$ SymPy arithmetic for $m=6,\dots,13$; and (c) unconditional $5$-prime exact CRT via Lemma~\ref{lem:crt_bound} for all $m=7,\dots,20$ and all eight super-threshold pairs (matching (a) and (b) bit-for-bit on the overlap $m=7,\dots,13$). For $m \ge 20$, the $S_n$-equivariant real transfer-matrix family of~\cite{Eriksson2026Deg67} provides an explicit analytic refutation for every integer $m \ge 20$. Finally, since $\pi > 314/100$, we have $2\pi^2 > 197192/10000 > 197/10$, so $\frac{1}{2\pi^2} < \frac{10}{197}$, and every pair in Table~\ref{tab:super_threshold} satisfies $197 n > 10 m^2$ (verified in Lean~4.36.0 as \texttt{super\_threshold\_ratios\_beat\_sn\_constant}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Complete zero-float exact-rational upper-bound refutations for all diagonal degrees $6 \le m = n \le 20$ (closing the entire gap $6 \le m \le 19$ left open by~\cite{Eriksson2026Deg67}). Every witness has $A_j \succeq 0$ and $\sum_{j=0}^{m-1} A_j = m I_D$. Scalar matrices $c I_D$ are marked with $\star$.}
+\label{tab:diag_m6_20}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{1.8pt}
+\scriptsize
+\begin{tabular}{@{}rrlrrl@{}}
+\toprule
+$m$ & $D$ & Witness Family & Exact Rational Entry & Decimal & Certification \\
+\midrule
+6 & 3 & Bargmann Octahedron $A_{\mathrm{oct}}$, $\Phi(A_{\mathrm{oct}})$ ($\star$) & $81/80$ & $1.012500$ & Lean 4 + SymPy \\
+7 & 3 & Paley--Gauss $\QR_7=\{1,2,4\}$ (Fano, $\star$) & $437/360$ & $1.213889$ & Lean 4 + SymPy + CRT \\
+8 & 3 & Fourier $\Z_8 \{0,1,3\}$ (col.~$1,2$) & $131/105$ & $1.247619$ & Lean 4 + SymPy + CRT \\
+9 & 3 & Fourier $\Z_9 \{0,1,3\}$ (col.~$2$) & $1341/1120$ & $1.197321$ & SymPy $\Phi_9$ + CRT \\
+10 & 3 & Fourier $\Z_{10} \{0,1,3\}$ (col.~$2$) & $1735/1512$ & $1.147487$ & SymPy $\Phi_{10}$ + CRT \\
+11 & 5 & Paley--Gauss $\QR_{11}=\{1,3,4,5,9\}$ ($\star$) & $677/336$ & $2.014881$ & SymPy $\Phi_{11}$ + CRT \\
+12 & 5 & Fourier $\Z_{12} \{0,1,6,8,9\}$ (col.~$0$) & $2279/1155$ & $1.973160$ & SymPy $\Phi_{12}$ + CRT \\
+13 & 5 & Fourier $\Z_{13} \{0,1,4,7,12\}$ (col.~$0$) & $146091083/59875200$ & $2.439926$ & SymPy $\Phi_{13}$ + CRT \\
+14 & 5 & Fourier $\Z_{14} \{0,1,8,10,11\}$ (col.~$0$) & $2821457/1263600$ & $2.232872$ & 5-prime CRT \\
+15 & 7 & Singer $(15,7,3)$ $\mathrm{PG}(3,2)$ (col.~$0$) & $3033683/768768$ & $3.946162$ & 5-prime CRT \\
+16 & 7 & Fourier $\Z_{16} \{0,1,2,3,5,7,11\}$ (col.~$0$) & $9585437/2149875$ & $4.458602$ & 5-prime CRT \\
+17 & 7 & Fourier $\Z_{17} \{0,1,2,4,5,8,10\}$ (col.~$0$) & $27806378567249/5230697472000$ & $5.315998$ & 5-prime CRT \\
+18 & 9 & Fourier $\Z_{18} \{0,1,3,4,6,8,10,13,15\}$ & $5128243529/952952000$ & $5.381429$ & 5-prime CRT \\
+19 & 9 & Paley--Gauss $\QR_{19}$ ($\star$) & $36625974653276759/3201186852864000$ & $11.441374$ & 5-prime CRT \\
+20 & 7 & Fourier $\Z_{20} \{0,1,2,4,5,8,10\}$ (col.~$0$) & $333479588063/59397021684$ & $5.614416$ & 5-prime CRT \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact-rational super-threshold upper-bound refutations with $n > m$ strictly beating the $S_n$-equivariant asymptotic upper constant $\frac{1}{2\pi^2} \approx 0.050661$ (all certified unconditionally via Lemma~\ref{lem:crt_bound}).}
+\label{tab:super_threshold}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}rrlrrrr@{}}
+\toprule
+$(m, n)$ & $D$ & Frequency Set $S \subset \Z_n$ & Exact Rational $(W_{m,n})_{0,0}$ & Decimal & $n/m^2$ & Boost vs.\ $\frac{1}{2\pi^2}$ \\
+\midrule
+$(13, 14)$ & 5 & $\{0,1,6,8,9\}$ & $160861/157950$ & $1.018430$ & $0.08284$ & $1.635\times$ \\
+$(15, 16)$ & 7 & $\{0,1,2,3,5,7,11\}$ & $732770107/638512875$ & $1.147620$ & $0.07111$ & $1.404\times$ \\
+$(16, 17)$ & 7 & $\{0,1,2,4,5,8,10\}$ & $3430538387071/1743565824000$ & $1.967542$ & $0.06641$ & $1.311\times$ \\
+$(17, 18)$ & 7 & $\{0,1,2,4,5,8,10\}$ & $4763801137/1905904000$ & $2.499497$ & $0.06228$ & $1.229\times$ \\
+$(17, 19)$ & 7 & $\{0,1,2,4,5,8,10\}$ & $8292042006041/7695160704000$ & $1.077566$ & $0.06574$ & $1.298\times$ \\
+$(18, 19)$ & 9 & $\QR_{19}$ ($\star$) & $3991242951949997/3201186852864000$ & $1.246801$ & $0.05864$ & $1.158\times$ \\
+$(18, 20)$ & 7 & $\{0,1,2,4,5,8,10\}$ & $8526201269/5399729244$ & $1.579005$ & $0.06173$ & $1.219\times$ \\
+$(19, 20)$ & 7 & $\{0,1,2,4,5,8,10\}$ & $104257406003/29698510842$ & $3.510526$ & $0.05540$ & $1.094\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Odd-Dimension Parity and Paley--Gauss / Singer Extremality]
+Notice in Table~\ref{tab:diag_m6_20} that every record-setting Fourier projector has \emph{odd} dimension $D \in \{3,5,7,9\}$, with particularly sharp peaks at classical cyclic difference sets: Fano $\QR_7$ ($D=3$, $+1.214$), Paley $\QR_{11}$ ($D=5$, $+2.015$), Singer $(15,7,3)$ of $\mathrm{PG}(3,2)$~\cite{Singer1938} ($D=7$, $+3.946$), and Paley $\QR_{19}$ ($D=9$, $+11.441$). By contrast, exploratory evaluations of even-$D$ Fourier projectors near $D \approx n/2$ (such as $D=8$ at $n=17,18$) produce strongly \emph{negative} eigenvalues ($-4.71$ and $-6.77$), reflecting an alternating sign in the dominant Gram-projector cycle sum controlled by the parity of $D$.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=panelA,
+  width=0.435\textwidth,
+  height=6.2cm,
+  xlabel={\small Degree $m$ (diagonal $n = m$)},
+  ylabel={\small Certified $\lambda_{\max}(W_{m,m})$ (log)},
+  ymode=log,
+  xmin=5.3, xmax=20.8,
+  ymin=0.88, ymax=36,
+  grid=both,
+  grid style={gray!20},
+  legend pos=north west,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.92, inner sep=2pt},
+  title={\footnotesize\bfseries (A) Diagonal Refutations ($m = 6\dots 20$)}
+]
+\addplot[black, dashed, thick, domain=5.3:20.8] {1.0};
+\addlegendentry{Upper threshold $1$}
+\addplot[blue!70!black, mark=*, thick, mark size=1.7pt] coordinates {
+  (6, 1.012500) (7, 1.213889) (8, 1.247619) (9, 1.197321) (10, 1.147487)
+  (11, 2.014881) (12, 1.973160) (13, 2.439926) (14, 2.232872) (15, 3.946162)
+  (16, 4.458602) (17, 5.315998) (18, 5.381429) (19, 11.441374) (20, 5.614416)
+};
+\addlegendentry{Bargmann / Fourier}
+\addplot[red!75!black, mark=diamond*, only marks, mark size=2.8pt] coordinates {
+  (7, 1.213889) (11, 2.014881) (15, 3.946162) (19, 11.441374)
+};
+\addlegendentry{Paley--Gauss / Singer}
+\addplot[orange!85!black, mark=square*, only marks, mark size=2.6pt] coordinates {
+  (20, 1.038028)
+};
+\addlegendentry{$S_{20}$-equivariant~\cite{Eriksson2026Deg67}}
+\draw[->, thin, blue!65!black] (axis cs:6.8, 1.85) -- (axis cs:6.05, 1.07);
+\node[font=\scriptsize, anchor=south, blue!65!black] at (axis cs:7.2, 1.85) {$A_{\mathrm{oct}}\!=\!\frac{81}{80}$};
+\node[font=\scriptsize, anchor=south, red!75!black] at (axis cs:18.8, 13.8) {$\QR_{19}\!=\!11.44$};
+\end{axis}
+
+\begin{axis}[
+  at={(panelA.east)}, anchor=west, xshift=1.45cm,
+  width=0.435\textwidth,
+  height=6.2cm,
+  xlabel={\small Degree $m$},
+  ylabel={\small Number of matrices $n$},
+  xmin=4, xmax=21.2,
+  ymin=4, ymax=44,
+  grid=both,
+  grid style={gray!20},
+  legend pos=north west,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.92, inner sep=2pt},
+  title={\footnotesize\bfseries (B) Phase Diagram in $(m,n)$}
+]
+\addplot[green!50!black, thick, domain=4:20.5, samples=50] {4/(3.14159265^2)*x*x + 1/3};
+\addlegendentry{Suff.\ $\sim \frac{4}{\pi^2} m^2$}
+\addplot[purple!70!black, thick, dashed, domain=5:20.5, samples=50] {2/(3.14159265^2)*x*x + 1/6};
+\addlegendentry{$S_n$ lower $\sim \frac{2}{\pi^2} m^2$}
+\addplot[orange!85!black, thick, dotted, domain=6:20.5, samples=50] {0.5/(3.14159265^2)*x*x + 1/6};
+\addlegendentry{$S_n$ upper $\sim \frac{1}{2\pi^2} m^2$}
+\addplot[gray!65!black, thin, domain=4:20.5] {x};
+\addlegendentry{Diagonal $n = m$}
+\addplot[red!75!black, mark=*, only marks, mark size=1.9pt] coordinates {
+  (6,6) (7,7) (8,8) (9,9) (10,10) (11,11) (12,12) (13,13)
+  (14,14) (15,15) (16,16) (17,17) (18,18) (19,19) (20,20)
+};
+\addlegendentry{Diag.\ $W_{m,m} \not\preceq I$}
+\addplot[blue!75!black, mark=triangle*, only marks, mark size=2.4pt] coordinates {
+  (13,14) (15,16) (16,17) (17,18) (17,19) (18,19) (18,20) (19,20)
+};
+\addlegendentry{Super-thresh.\ $n>m$}
+\addplot[green!45!black, mark=square*, only marks, mark size=2.3pt] coordinates {
+  (6,7) (7,9)
+};
+\addlegendentry{Proved $W_{m,n} \preceq I$}
+\draw[->, thin, green!40!black] (axis cs:10.5, 6.2) -- (axis cs:6.4, 6.9);
+\node[font=\scriptsize, anchor=west, green!40!black] at (axis cs:10.4, 6.0) {$n_*^+(6)=7$};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{(A)} Certified exact-rational diagonal eigenvalues $\lambda_{\max}(W_{m,m})$ from $m=6$ ($A_{\mathrm{oct}}$, $81/80$) to $m=20$ (data from \texttt{data/fig1\_upper\_threshold.json}), highlighting the cyclic difference-set peaks ($\QR_7$, $\QR_{11}$, Singer $(15,7,3)$, $\QR_{19}$) versus the prior $S_{20}$-equivariant witness ($1.0380$). \textbf{(B)} Phase diagram in the $(m,n)$ plane showing the resolved exact threshold $n_*^+(6)=7$, the diagonal upper refutations $m=6\dots 20$ (red circles), and the eight certified super-threshold Fourier pairs with $n > m$ (blue triangles) sitting strictly above the $S_n$-equivariant upper curve $\frac{1}{2\pi^2} m^2$.}
+\label{fig:upper_threshold}
+\end{figure}
+
+\section{Generalized \texorpdfstring{$(r+k)\times(r+k)$}{(r+k)x(r+k)} Word-Wise Transfer-Matrix Law for \texorpdfstring{$S_n$}{Sn}-Equivariant Families}
+\label{sec:transfer}
+
+To understand structurally why $S_n$-equivariant constructions cannot reach below $m = 20$ even with arbitrary representation multiplicities, we generalize the $2\times 2$ word-wise transfer-matrix law of~\cite{Eriksson2026Deg67} to arbitrary $S_n$-equivariant PSD families on the decomposed Hilbert space
+\[
+  \mathcal{H}_{r,k} \;:=\; \bigl(\C^{n-1}_{\mathrm{std}} \otimes \C^r\bigr) \;\oplus\; \C^k,
+\]
+where $\C^{n-1}_{\mathrm{std}} = \{x \in \C^n : \sum_{i=1}^n x_i = 0\}$ is the $(n-1)$-dimensional standard irreducible representation of $S_n$, with canonical simplex unit vectors $e_1,\dots,e_n \in \C^{n-1}_{\mathrm{std}}$ satisfying $\langle e_i, e_i\rangle = 1$ and $\langle e_i, e_j\rangle = -\frac{1}{n-1}$ for $i \ne j$ (and $\sum_{i=1}^n e_i e_i^* = \frac{n}{n-1} I_{n-1}$).
+
+\begin{theorem}[Generalized $(r+k)\times(r+k)$ Word-Wise Transfer-Matrix Law]
+\label{thm:transfer_rk}
+Fix $n \ge 3$ and multiplicities $r, k \ge 1$. Let $Q \in \C^{r\times r}$ be Hermitian, $V \in \C^{k\times r}$, and define $R := (n-1) I_r - (n-2) Q$. Assume the PSD feasibility conditions
+\begin{equation}
+\label{eq:rk_psd}
+  0 \;\preceq\; Q \;\preceq\; \frac{n-1}{n-2} I_r \qquad \text{and} \qquad V^* V \;\preceq\; R \;=\; (n-1) I_r - (n-2) Q.
+\end{equation}
+For each $i \in \{1,\dots,n\}$, define the operator $A_i$ on $\mathcal{H}_{r,k} = (\C^{n-1}_{\mathrm{std}}\otimes \C^r)\oplus \C^k$ by
+\begin{equation}
+\label{eq:rk_Ai}
+  A_i \;:=\; \begin{pmatrix}
+    \bigl(I_{n-1} - e_i e_i^*\bigr)\otimes Q \;+\; e_i e_i^* \otimes R & e_i \otimes V^* \\[4pt]
+    e_i^* \otimes V & I_k
+  \end{pmatrix}.
+\end{equation}
+Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=2pt]
+  \item Every $A_i$ is Hermitian PSD ($A_i \succeq 0$) and $\sum_{i=1}^n A_i = n I_{\mathcal{H}_{r,k}}$.
+  \item For every $1 \le m \le n$, every repetition-free tuple of distinct indices $(i_1,\dots,i_m)$, and every vector $u \in \C^k$ embedded as $(0, u)^T \in \mathcal{H}_{r,k}$, the \emph{individual word expectation} (without averaging!) satisfies the exact $(r+k)\times(r+k)$ transfer-matrix law
+  \begin{equation}
+  \label{eq:rk_transfer_law}
+    \bigl\langle (0,u),\; A_{i_m}\cdots A_{i_1} (0,u)\bigr\rangle \;=\; \bigl\langle u,\; (T_{r,k}^m)_{2,2}\, u\bigr\rangle,
+    \qquad
+    T_{r,k} \;:=\; \begin{pmatrix} 2 Q - I_r & V^* \\[3pt] -\frac{1}{n-1} V & I_k \end{pmatrix}.
+  \end{equation}
+  In particular, the trivial-isotypic block of $W_{m,n}(A_1,\dots,A_n)$ equals $(T_{r,k}^m)_{2,2}$ identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} On $\operatorname{span}(e_i)^\perp \otimes \C^r$, $A_i$ acts block-diagonally as $I \otimes Q \succeq 0$. On $(\operatorname{span}(e_i)\otimes \C^r)\oplus \C^k \cong \C^r \oplus \C^k$, $A_i$ acts as $\bigl(\begin{smallmatrix}R & V^* \\ V & I_k\end{smallmatrix}\bigr)$, which is PSD by the Schur complement criterion since $I_k \succ 0$ and $R - V^* V \succeq 0$. For the sum, using $\sum_{i=1}^n e_i = 0$ and $\sum_{i=1}^n e_i e_i^* = \frac{n}{n-1} I_{n-1}$, the off-diagonal blocks vanish, the $(2,2)$ block sums to $n I_k$, and the $(1,1)$ block sums to
+\[
+  \Bigl(n - \frac{n}{n-1}\Bigr) I_{n-1}\otimes Q + \frac{n}{n-1} I_{n-1}\otimes R
+  \;=\; \frac{n}{n-1} I_{n-1}\otimes\bigl((n-2) Q + R\bigr) \;=\; n I_{n-1}\otimes I_r.
+\]
+
+\emph{(ii)} We prove by induction on $t \in \{0,1,\dots,m\}$ that for any distinct indices $i_1,\dots,i_t$, the partial product $A_{i_t}\cdots A_{i_1}(0,u)^T$ has the exact form
+\[
+  A_{i_t}\cdots A_{i_1}\begin{pmatrix}0 \\ u\end{pmatrix}
+  \;=\; \begin{pmatrix} \sum_{s=1}^t e_{i_s} \otimes x_{t,s} \\[2pt] y_t \end{pmatrix},
+\]
+where the \emph{collective standard-block sum} $X_t := \sum_{s=1}^t x_{t,s} \in \C^r$ and $y_t \in \C^k$ satisfy the linear recurrence
+\[
+  \begin{pmatrix} X_t \\ y_t \end{pmatrix} \;=\; T_{r,k}^t \begin{pmatrix} 0 \\ u \end{pmatrix}.
+\]
+For $t=0$, $X_0 = 0$ and $y_0 = u$. For the inductive step from $t$ to $t+1$ with a fresh index $j = i_{t+1} \notin \{i_1,\dots,i_t\}$, we have $\langle e_j, e_{i_s}\rangle = -\frac{1}{n-1}$ for every $s \in \{1,\dots,t\}$, so
+\[
+  (e_j^* \otimes I_r)\Bigl(\sum_{s=1}^t e_{i_s}\otimes x_{t,s}\Bigr) \;=\; -\frac{1}{n-1} X_t.
+\]
+Hence the $\C^k$ component updates to $y_{t+1} = -\frac{1}{n-1} V X_t + y_t$, matching the bottom block row of $T_{r,k}$. For the $\C^{n-1}_{\mathrm{std}}\otimes\C^r$ component, applying $(I_{n-1}\otimes Q + e_j e_j^*\otimes(R-Q))$ to $\sum_{s=1}^t e_{i_s}\otimes x_{t,s}$ and adding $e_j\otimes V^* y_t$ yields
+\[
+  \sum_{s=1}^t e_{i_s}\otimes (Q x_{t,s}) \;+\; e_j \otimes \Bigl(-\frac{1}{n-1}(R - Q) X_t + V^* y_t\Bigr).
+\]
+Summing the coefficient vectors over $s=1,\dots,t$ plus the new coefficient on $e_j$ gives
+\[
+  X_{t+1} \;=\; \Bigl(Q - \frac{1}{n-1}(R - Q)\Bigr) X_t + V^* y_t.
+\]
+Using the exact cancellation identity $R - Q = (n-1)(I_r - Q)$ (formally proved in Lean~4.36.0 as \texttt{transfer\_rk\_collective\_identity}),
+\[
+  Q - \frac{1}{n-1}(R - Q) \;=\; Q - (I_r - Q) \;=\; 2 Q - I_r,
+\]
+completing the induction and establishing~\eqref{eq:rk_transfer_law}.
+\end{proof}
+
+When $(r,k) = (1,1)$ with $Q = \frac{n-1}{n}$ and $V = \sqrt{\frac{2(n-1)}{n}}$, Theorem~\ref{thm:transfer_rk} recovers the exact $2\times 2$ matrix of~\cite{Eriksson2026Deg67} with $\det T_{1,1} = 1$ and $\frac{1}{2}\Tr(T_{1,1}) = 1 - \frac{1}{n}$ (giving $m \ge 20$ for $n = m$). Moreover, we tested numerical optimization over feasible $(Q, V)$ in Theorem~\ref{thm:transfer_rk} for $(r,k) \in \{(1,1),(2,1),(2,2),(3,2)\}$ across all $6 \le m \le 19$, and in every case $\lambda_{\max}((T_{r,k}^m)_{2,2}) \le 1.000000$: because the simplex vectors $e_1,\dots,e_n$ have real uniform inner products $-\frac{1}{n-1}$, even complex Hermitian blocks $Q$ and complex $V$ cannot inject non-real cyclic Bargmann phases along distinct-index simplex walks. Breaking $S_n$-equivariance down to octahedral ($K_{2,2,2}$) or cyclic ($\Z_n$) symmetry is thus genuinely essential to reach $m_*^+ = 6$.
+
+\section{Formal Verification: Zero-\texorpdfstring{\texttt{Classical.choice}}{Classical.choice} Lean~4 and Exact CRT}
+\label{sec:verification}
+
+All computational and algebraic claims in this paper are backed by a two-layer zero-float verification pipeline hosted in the open-source MIT repository:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Standalone \texttt{Init}-only Lean~4.36.0 Formalization (\texttt{lean/}):} Compiled under strict warning-as-error flags (\texttt{-DwarningAsError=true}) with zero Mathlib dependency. Every single one of the 24 audited declarations in \texttt{lean/AuditAxioms.lean} depends \emph{strictly} on subsets of $\{\texttt{propext}, \texttt{Quot.sound}\}$ --- with \textbf{zero \texttt{Classical.choice}}, zero \texttt{sorryAx}, zero \texttt{Lean.\allowbreak ofReduceBool}, and zero \texttt{Lean.\allowbreak trustCompiler}. Because Lean~4's kernel WHNF reducer does not memoize \texttt{let}-bound dynamic-programming trees across multiple recursive calls, we certify each intermediate depth $k=1,\dots,n$ via explicit level trees in \texttt{Certs.lean} (30\,KB, generated deterministically by \texttt{scripts/gen\tu lean\tu certs.py}) and prove every transition step $\mathrm{step}(L_{k-1}) = L_k$ purely by definitional equality \texttt{rfl} inside Lean's kernel. Table~\ref{tab:lean_scope} delineates honestly what is machine-checked in Lean~4 versus verified in exact SymPy/CRT or proved analytically in prose.
+  \item \textbf{AST-Audited Zero-Float SymPy and Unconditional 5-Prime CRT Suite (\texttt{scripts/}, \texttt{tests/}):} The test suite \texttt{tests/test\tu recht\tu re\tu upper.py} executes 6 \texttt{pytest} checks (all passing in $18.1\,\mathrm{s}$): an AST audit forbidding any \texttt{float} literal, \texttt{float()} call, or \texttt{/} true-division operator in \texttt{scripts/verify\tu zero\tu float.py}; exact Gaussian-integer verification of $A_{\mathrm{oct}}$ and $\Phi(A_{\mathrm{oct}})$; exact $\Z[z]/(\Phi_n(z))$ verification for $m=7,\dots,13$; verification of the M{\"o}bius partition formula~\eqref{eq:mobius_ramanujan}; symbolic verification of Theorem~\ref{thm:transfer_rk} at $(n,m,r,k)=(5,4,2,2)$; and independent cross-checking of \texttt{scripts/verify\tu high\tu m\tu exact\tu crt.py} together with all 23 exact rational certificates in \texttt{data/fig1\tu upper\tu threshold.json}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Honest theorem-by-theorem verification scope across Lean~4.36.0 (24/24 zero-\texttt{Classical.choice} audited theorems), exact SymPy/CRT Python, and analytic paper proofs.}
+\label{tab:lean_scope}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xp{2.1cm}@{}}
+\toprule
+Result & Lean 4.36.0 Kernel Scope & Exact Python / Analytic Scope & Axioms \\
+\midrule
+Thm.~\ref{thm:m6_exact}(i)--(iii) ($A_{\mathrm{oct}}$) & \texttt{scaledOuter\tu psd}, \texttt{octMat\tu herm\tu and\tu sum}, \texttt{octMat\tu all\tu psd}, \texttt{oct\tu conference\tu involution\tu and\tu bargmann}, \texttt{oct\tu all\tu levels\tu exact} ($W_{1,6},\dots,W_{6,6}=\frac{81}{80}I_3$) & Cross-checked in exact $\Q(i)$ SymPy (\texttt{verify\tu zero\tu float.py}) & \texttt{propext}, \texttt{Quot.sound} \\
+Thm.~\ref{thm:m6_exact}(iv) ($\Phi(A_{\mathrm{oct}})$) & \texttt{realify\tu add}, \texttt{realify\tu scaleId}, \texttt{realify\tu mul}, \texttt{realify\tu herm\tu symm}, \texttt{realify\tu quad\tu eq\tu complex}, \texttt{real\tu oct\tu witness\tu complete} & Cross-checked via exact $6\times 6$ $\Q$ DP & \texttt{propext}, \texttt{Quot.sound} \\
+Thm.~\ref{thm:m6_exact}(v) ($m_*^+=6$, $n_*^+(6)=7$) & Exact $(6,6)$ counterexample in kernel & Combined with universal upper bounds $m\le 5$~\cite{Eriksson2026Deg4} and $(6,n)$, $n\ge 7$~\cite{Eriksson2026Deg67} & Prose + Citations \\
+Thm.~\ref{thm:galois_fourier} (Fourier / Galois) & \texttt{qr7\tu cyclic\tu covariance}, \texttt{z8\tu cyclic\tu covariance}, \texttt{galois\tu unit\tu scale\tu injective}, \texttt{paley\tu gauss\tu qr7\tu qr11\tu difference\tu sets} & General-$n$ Galois theory, M{\"o}bius inversion, and Gauss sums proved analytically; verified in SymPy & \texttt{propext}, \texttt{Quot.sound} \\
+Thm.~\ref{thm:all_m_and_super} ($m=7,8$) & \texttt{fano\tu qr7\tu exact\tu kernel} ($\frac{437}{360}$), \texttt{z8\tu 013\tu exact\tu kernel} ($\frac{361}{315}, \frac{131}{105}$) & Cross-checked in exact SymPy and CRT & \texttt{propext} \\
+Thm.~\ref{thm:all_m_and_super} ($m=9..20$, $n>m$) & \texttt{super\tu threshold\tu ratios\tu beat\tu sn\tu constant} ($197 n > 10 m^2$) & Exact $\Z[z]/(\Phi_n)$ ($m\le 13$) and unconditional 5-prime CRT via Lemma~\ref{lem:crt_bound} ($m\le 20$, $n>m$) & \texttt{[]} (zero axioms) \\
+Thm.~\ref{thm:transfer_rk} ($T_{r,k}$ law) & \texttt{transfer\tu rk\tu collective\tu identity}, \texttt{transfer\tu 11\tu det\tu trace} & Full block induction proved in Section~\ref{sec:transfer}; verified symbolically in SymPy at $(5,4,2,2)$ & \texttt{propext}, \texttt{Quot.sound} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Exploratory Structural Diagnostics and Open Problems}
+\label{sec:open}
+
+Our resolution of $m_*^+ = 6$, $n_*^+(6) = 7$, and all diagonal cases $m \ge 6$ sharpens four concrete open problems that emerge directly from our exploratory numerical diagnostics:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Exact Upper Threshold at Degree $7$: Is $n_*^+(7) = 8$ or $9$?}
+  By~\cite{Eriksson2026Deg67}, $W_{7,n} \preceq I$ holds for all $n \ge 9$, while $\QR_7$ refutes $(7,7)$ with $\frac{437}{360} I_3$. Thus $n_*^+(7) \in \{8, 9\}$. In extensive numerical multi-start optimization over complex PSD tuples at $(m,n) = (7,8)$ in dimensions $D \in \{2,3,4\}$ (both rank-$1$ tight frames and general rank-$2$ matrices), every converged trial satisfied $\lambda_{\max}(W_{7,8}) \le 1.000000$. Deciding whether $W_{7,8} \preceq I$ holds universally (via a degree-$7$ Specht-reduced NC-SOS certificate over $\Q$, which would pin $n_*^+(7) = 8$) or admits a subtle high-dimensional counterexample remains a crisp open problem.
+
+  \item \textbf{Minimum Dimension $D_{\min}^{\C}(6) = 3$ and Real Rank-$1$ Obstruction at $(6,6)$:}
+  Both $A_{\mathrm{oct}}$ ($D=3$, complex rank-$1$) and $\Phi(A_{\mathrm{oct}})$ ($D=6$, real rank-$2$) refute $W_{6,6} \preceq I$. Across extensive numerical searches at $(6,6)$, $(7,7)$, and $(8,8)$, \emph{qubit} families ($D=2$, complex or real, rank-$1$ or rank-$2$) never exceeded $1.000000$, and \emph{real rank-$1$} families in dimensions $D \in \{2,\dots,6\}$ at $(6,6)$ and $(7,7)$ never exceeded $1.000000$ either (consistent with real rank-$1$ frames forcing all Bargmann invariants to be real). We conjecture that $W_{6,6}(A) \preceq I_2$ holds for all $D=2$ complex PSD tuples (so $D_{\min}^{\C}(6) = 3$ is sharp) and for all real rank-$1$ PSD tuples in any dimension $D \ge 1$.
+
+  \item \textbf{Analytic Asymptotic Upper Constant $C_*^+$ for Paley--Gauss / Fourier Projectors:}
+  Table~\ref{tab:super_threshold} proves that Fourier projectors beat the $S_n$-equivariant upper ratio $\frac{1}{2\pi^2} \approx 0.05066$ by up to $1.635\times$ at finite $m$ (with $n/m^2 = 14/169 \approx 0.08284$ at $(13,14)$). Proving an \emph{all-$m$ analytic lower bound} on $n_*^+(m)/m^2$ for the Paley--Gauss sequence $P_{\QR_p}$ ($p \equiv 3 \pmod 4$) --- or determining whether $C_*^+ = \limsup_{m\to\infty} (n_*^+(m)-1)/m^2$ lies strictly above $\frac{1}{2\pi^2}$, equals $\frac{2}{\pi^2}$, or approaches the Boolean-harmonic ceiling $\frac{4}{\pi^2}$ --- is the central asymptotic open problem remaining for the one-sided upper Recht--R{\'e} inequality.
+
+  \item \textbf{Exact Closed Form for Paley--Gauss Eigenvalues $c_{m,p}(\QR_p)$:}
+  The exact rational sequence $c_{7,7}(\QR_7) = \frac{437}{360}$, $c_{11,11}(\QR_{11}) = \frac{677}{336}$, $c_{19,19}(\QR_{19}) = \frac{36625974653276759}{3201186852864000}$ exhibits dramatic super-linear growth. Deriving an explicit generating function or permanent/immanant representation of $c_{m,p}(\QR_p)$ via the Gauss-sum Gram matrix~\eqref{eq:paley_gauss} could unlock the exact asymptotic growth rate of $\lambda_{\max}(W_{m,n}(P_{\QR_p}))$ directly.
+\end{enumerate}
+
+\section*{Methodology and AI-Assisted Verification Disclosure}
+The constructions, algebraic reductions, exact CRT scripts, and Lean~4.36.0 formalization were developed by the author in collaboration with Google Antigravity, with all heavy symbolic, CRT, and Lean~4 computations executed on an isolated Linux compute server. Every mathematical proof in this manuscript is fully self-contained and human-auditable; all finite-ring certificates are independently machine-verified by the Lean~4.36.0 kernel (zero \texttt{Classical.choice}, zero \texttt{sorryAx}, zero \texttt{ofReduceBool}) and by an AST-audited zero-float Python/SymPy and 5-prime CRT test suite.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

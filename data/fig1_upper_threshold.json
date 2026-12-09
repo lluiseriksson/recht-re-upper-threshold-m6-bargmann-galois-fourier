@@ -1,0 +1,455 @@
+{
+  "certification_method": "Exact integer CRT over five 26-bit primes in Z[z]/(z^n-1) mod Phi_n(z) with a priori non-negativity bound and cyclic covariance",
+  "crt_primes": [
+    67108859,
+    67108837,
+    67108819,
+    67108813,
+    67108789
+  ],
+  "sn_upper_asymptotic_const": 0.05066059,
+  "panel_a_diagonal_m6_to_20": [
+    {
+      "m": 6,
+      "n": 6,
+      "D": 3,
+      "label": "Bargmann Octahedron A_oct",
+      "S": null,
+      "col_idx": 0,
+      "exact_rational": "81/80",
+      "exact_numerator": "81",
+      "exact_denominator": "80",
+      "lambda_diag": 1.0125
+    },
+    {
+      "m": 7,
+      "n": 7,
+      "D": 3,
+      "label": "Paley-Gauss QR_7 (Fano)",
+      "S": [
+        1,
+        2,
+        4
+      ],
+      "col_idx": 0,
+      "exact_rational": "437/360",
+      "exact_numerator": "437",
+      "exact_denominator": "360",
+      "lambda_diag": 1.21388889
+    },
+    {
+      "m": 8,
+      "n": 8,
+      "D": 3,
+      "label": "Fourier Z_8 {0,1,3}",
+      "S": [
+        0,
+        1,
+        3
+      ],
+      "col_idx": 1,
+      "exact_rational": "131/105",
+      "exact_numerator": "131",
+      "exact_denominator": "105",
+      "lambda_diag": 1.24761905
+    },
+    {
+      "m": 9,
+      "n": 9,
+      "D": 3,
+      "label": "Fourier Z_9 {0,1,3}",
+      "S": [
+        0,
+        1,
+        3
+      ],
+      "col_idx": 2,
+      "exact_rational": "1341/1120",
+      "exact_numerator": "1341",
+      "exact_denominator": "1120",
+      "lambda_diag": 1.19732143
+    },
+    {
+      "m": 10,
+      "n": 10,
+      "D": 3,
+      "label": "Fourier Z_10 {0,1,3}",
+      "S": [
+        0,
+        1,
+        3
+      ],
+      "col_idx": 2,
+      "exact_rational": "1735/1512",
+      "exact_numerator": "1735",
+      "exact_denominator": "1512",
+      "lambda_diag": 1.14748677
+    },
+    {
+      "m": 11,
+      "n": 11,
+      "D": 5,
+      "label": "Paley-Gauss QR_11",
+      "S": [
+        1,
+        3,
+        4,
+        5,
+        9
+      ],
+      "col_idx": 0,
+      "exact_rational": "677/336",
+      "exact_numerator": "677",
+      "exact_denominator": "336",
+      "lambda_diag": 2.01488095
+    },
+    {
+      "m": 12,
+      "n": 12,
+      "D": 5,
+      "label": "Fourier Z_12 {0,1,6,8,9}",
+      "S": [
+        0,
+        1,
+        6,
+        8,
+        9
+      ],
+      "col_idx": 0,
+      "exact_rational": "2279/1155",
+      "exact_numerator": "2279",
+      "exact_denominator": "1155",
+      "lambda_diag": 1.97316017
+    },
+    {
+      "m": 13,
+      "n": 13,
+      "D": 5,
+      "label": "Fourier Z_13 {0,1,4,7,12}",
+      "S": [
+        0,
+        1,
+        4,
+        7,
+        12
+      ],
+      "col_idx": 0,
+      "exact_rational": "146091083/59875200",
+      "exact_numerator": "146091083",
+      "exact_denominator": "59875200",
+      "lambda_diag": 2.43992643
+    },
+    {
+      "m": 14,
+      "n": 14,
+      "D": 5,
+      "label": "Fourier Z_14 {0,1,8,10,11}",
+      "S": [
+        0,
+        1,
+        8,
+        10,
+        11
+      ],
+      "col_idx": 0,
+      "exact_rational": "2821457/1263600",
+      "exact_numerator": "2821457",
+      "exact_denominator": "1263600",
+      "lambda_diag": 2.23287195
+    },
+    {
+      "m": 15,
+      "n": 15,
+      "D": 7,
+      "label": "Singer (15,7,3) PG(3,2)",
+      "S": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        10
+      ],
+      "col_idx": 0,
+      "exact_rational": "3033683/768768",
+      "exact_numerator": "3033683",
+      "exact_denominator": "768768",
+      "lambda_diag": 3.94616191
+    },
+    {
+      "m": 16,
+      "n": 16,
+      "D": 7,
+      "label": "Fourier Z_16 {0,1,2,3,5,7,11}",
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "col_idx": 0,
+      "exact_rational": "9585437/2149875",
+      "exact_numerator": "9585437",
+      "exact_denominator": "2149875",
+      "lambda_diag": 4.45860201
+    },
+    {
+      "m": 17,
+      "n": 17,
+      "D": 7,
+      "label": "Fourier Z_17 {0,1,2,4,5,8,10}",
+      "S": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        10
+      ],
+      "col_idx": 0,
+      "exact_rational": "27806378567249/5230697472000",
+      "exact_numerator": "27806378567249",
+      "exact_denominator": "5230697472000",
+      "lambda_diag": 5.31599824
+    },
+    {
+      "m": 18,
+      "n": 18,
+      "D": 9,
+      "label": "Fourier Z_18 {0,1,3,4,6,8,10,13,15}",
+      "S": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        8,
+        10,
+        13,
+        15
+      ],
+      "col_idx": 0,
+      "exact_rational": "5128243529/952952000",
+      "exact_numerator": "5128243529",
+      "exact_denominator": "952952000",
+      "lambda_diag": 5.381429
+    },
+    {
+      "m": 19,
+      "n": 19,
+      "D": 9,
+      "label": "Paley-Gauss QR_19",
+      "S": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        16,
+        17
+      ],
+      "col_idx": 0,
+      "exact_rational": "36625974653276759/3201186852864000",
+      "exact_numerator": "36625974653276759",
+      "exact_denominator": "3201186852864000",
+      "lambda_diag": 11.44137357
+    },
+    {
+      "m": 20,
+      "n": 20,
+      "D": 7,
+      "label": "Fourier Z_20 {0,1,2,4,5,8,10}",
+      "S": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        10
+      ],
+      "col_idx": 0,
+      "exact_rational": "333479588063/59397021684",
+      "exact_numerator": "333479588063",
+      "exact_denominator": "59397021684",
+      "lambda_diag": 5.61441599
+    }
+  ],
+  "panel_b_super_threshold_n_gt_m": [
+    {
+      "m": 13,
+      "n": 14,
+      "D": 5,
+      "S": [
+        0,
+        1,
+        6,
+        8,
+        9
+      ],
+      "col_idx": 0,
+      "exact_rational": "160861/157950",
+      "exact_numerator": "160861",
+      "exact_denominator": "157950",
+      "lambda_diag": 1.01842988,
+      "n_over_m2": 0.08284,
+      "boost_over_sn_const": 1.6352
+    },
+    {
+      "m": 15,
+      "n": 16,
+      "D": 7,
+      "S": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "col_idx": 0,
+      "exact_rational": "732770107/638512875",
+      "exact_numerator": "732770107",
+      "exact_denominator": "638512875",
+      "lambda_diag": 1.14761994,
+      "n_over_m2": 0.071111,
+      "boost_over_sn_const": 1.4037
+    },
+    {
+      "m": 16,
+      "n": 17,
+      "D": 7,
+      "S": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        10
+      ],
+      "col_idx": 0,
+      "exact_rational": "3430538387071/1743565824000",
+      "exact_numerator": "3430538387071",
+      "exact_denominator": "1743565824000",
+      "lambda_diag": 1.96754166,
+      "n_over_m2": 0.066406,
+      "boost_over_sn_const": 1.3108
+    },
+    {
+      "m": 17,
+      "n": 18,
+      "D": 7,
+      "S": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        10
+      ],
+      "col_idx": 0,
+      "exact_rational": "4763801137/1905904000",
+      "exact_numerator": "4763801137",
+      "exact_denominator": "1905904000",
+      "lambda_diag": 2.4994969,
+      "n_over_m2": 0.062284,
+      "boost_over_sn_const": 1.2294
+    },
+    {
+      "m": 17,
+      "n": 19,
+      "D": 7,
+      "S": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        10
+      ],
+      "col_idx": 0,
+      "exact_rational": "8292042006041/7695160704000",
+      "exact_numerator": "8292042006041",
+      "exact_denominator": "7695160704000",
+      "lambda_diag": 1.0775658,
+      "n_over_m2": 0.065744,
+      "boost_over_sn_const": 1.2977
+    },
+    {
+      "m": 18,
+      "n": 19,
+      "D": 9,
+      "S": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        16,
+        17
+      ],
+      "col_idx": 0,
+      "exact_rational": "3991242951949997/3201186852864000",
+      "exact_numerator": "3991242951949997",
+      "exact_denominator": "3201186852864000",
+      "lambda_diag": 1.24680099,
+      "n_over_m2": 0.058642,
+      "boost_over_sn_const": 1.1575
+    },
+    {
+      "m": 18,
+      "n": 20,
+      "D": 7,
+      "S": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        10
+      ],
+      "col_idx": 0,
+      "exact_rational": "8526201269/5399729244",
+      "exact_numerator": "8526201269",
+      "exact_denominator": "5399729244",
+      "lambda_diag": 1.57900533,
+      "n_over_m2": 0.061728,
+      "boost_over_sn_const": 1.2185
+    },
+    {
+      "m": 19,
+      "n": 20,
+      "D": 7,
+      "S": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8,
+        10
+      ],
+      "col_idx": 0,
+      "exact_rational": "104257406003/29698510842",
+      "exact_numerator": "104257406003",
+      "exact_denominator": "29698510842",
+      "lambda_diag": 3.51052639,
+      "n_over_m2": 0.055402,
+      "boost_over_sn_const": 1.0936
+    }
+  ]
+}
